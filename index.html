@@ -36,7 +36,7 @@
       overflow: hidden;
     }
 
-    /* CINTA PRINCIPAL SUPERIOR (AZUL MARINO) */
+    /* CINTA PRINCIPAL SUPERIOR */
     .top-header {
       background: var(--word-navy);
       color: #fff;
@@ -81,7 +81,7 @@
       border-radius: 5px;
       flex: 1;
       min-width: 0;
-      max-width: 340px;
+      max-width: 320px;
     }
     #docTitle::placeholder { color: rgba(255,255,255,0.7); }
     #docTitle:focus {
@@ -100,15 +100,12 @@
       cursor: pointer;
       flex-shrink: 0;
     }
-    .sync-status.warn {
-      background: #b45309;
-      color: #fff;
-    }
+    .sync-status.warn { background: #b45309; color: #fff; }
 
     .header-icons {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
@@ -116,8 +113,8 @@
       background: transparent;
       border: none;
       color: #fff;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 6px;
       cursor: pointer;
       display: inline-flex;
@@ -129,15 +126,15 @@
     .icon-action:hover { background: rgba(255,255,255,0.18); }
     .icon-action:active { transform: scale(0.94); }
     .icon-action svg {
-      width: 19px; height: 19px;
+      width: 18px; height: 18px;
       stroke: currentColor; fill: none;
       stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
-
+    .icon-danger:hover { background: rgba(239, 68, 68, 0.35); color: #fecaca; }
     .icon-atril { color: #ffd43b; }
     .icon-atril:hover { background: rgba(255, 212, 59, 0.22); }
 
-    /* CINTA DE ÍCONOS DE EDICIÓN (AZUL CLARO) */
+    /* CINTA DE EDICIÓN */
     .ribbon {
       background: var(--ribbon-light-blue);
       border-bottom: 1px solid var(--ribbon-border);
@@ -177,14 +174,11 @@
       height: 32px;
       flex-shrink: 0;
     }
-    .tool-btn:hover {
-      background: #bfdbfe;
-      border-color: #93c5fd;
-    }
+    .tool-btn:hover { background: #bfdbfe; border-color: #93c5fd; }
     .tool-btn.active-tool {
-      background: #93c5fd;
-      border-color: #2563eb;
-      color: #0f294a;
+      background: #2563eb;
+      border-color: #1d4ed8;
+      color: #fff;
     }
     .tool-btn svg {
       width: 17px; height: 17px;
@@ -203,7 +197,7 @@
       flex-shrink: 0;
     }
 
-    /* POPOVERS */
+    /* POPOVERS Y MINI CONFIRMACIÓN JUNTO AL CURSOR */
     .color-bar-indicator {
       display: block;
       width: 14px;
@@ -218,12 +212,50 @@
       border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 8px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
       display: none;
-      z-index: 120;
+      z-index: 250;
     }
     .ribbon-popover.open { display: flex; }
     .ribbon-popover.col-menu { flex-direction: column; gap: 4px; min-width: 185px; }
+
+    .cursor-confirm-popover {
+      position: fixed;
+      background: #0f294a;
+      color: #fff;
+      border-radius: 8px;
+      padding: 6px 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.28);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 600;
+      z-index: 300;
+      white-space: nowrap;
+    }
+    .cursor-confirm-popover.open { display: flex; }
+
+    .pop-btn-yes {
+      background: #dc2626;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pop-btn-yes.ok { background: #16a34a; }
+    .pop-btn-no {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
 
     .swatch-btn {
       width: 28px;
@@ -262,12 +294,9 @@
       cursor: pointer;
       background: #fff;
     }
-    .grid-cell.highlight {
-      background: #bfdbfe;
-      border-color: #2563eb;
-    }
+    .grid-cell.highlight { background: #bfdbfe; border-color: #2563eb; }
 
-    /* BARRA FLOTANTE CONTEXTUAL (TABLA E IMAGEN) */
+    /* BARRA FLOTANTE CONTEXTUAL */
     .context-bar {
       position: fixed;
       bottom: 36px;
@@ -299,7 +328,7 @@
     }
     .ctx-btn:hover { background: rgba(255,255,255,0.28); }
 
-    /* ÁREA DE DOCUMENTO (ADAPTABLE PC / TABLET / CELULAR) */
+    /* HOJA DE DOCUMENTO */
     .workspace {
       flex: 1;
       overflow-y: auto;
@@ -327,7 +356,13 @@
       word-wrap: break-word;
     }
 
-    .page-sheet p, .atril-content p { margin: 0 0 5px 0; }
+    .page-sheet p, .atril-content p { margin: 0 0 6px 0; }
+    .page-sheet hr, .atril-content hr {
+      border: none;
+      border-top: 1.5px solid #334155;
+      margin: 6px 0 10px 0;
+      cursor: pointer;
+    }
     .page-sheet ul, .page-sheet ol, .atril-content ul, .atril-content ol {
       margin: 4px 0 7px 0;
       padding-left: 22px;
@@ -338,7 +373,7 @@
       border-collapse: collapse;
       width: 100%;
       max-width: 100%;
-      margin: 5px 0;
+      margin: 6px 0;
       table-layout: auto;
     }
     .page-sheet td, .page-sheet th, .atril-content td, .atril-content th {
@@ -367,31 +402,15 @@
     }
     .page-sheet img.selected-img { outline: 2px solid #2563eb; }
 
-    /* VISTA TABLET (641px a 1024px) */
     @media (min-width: 641px) and (max-width: 1024px) {
       .workspace { padding: 14px 12px 56px 12px; }
-      .page-sheet {
-        max-width: 740px;
-        padding: 32px 38px 56px 38px;
-      }
-      .tool-btn { min-width: 34px; height: 34px; }
+      .page-sheet { max-width: 740px; padding: 32px 38px 56px 38px; }
     }
 
-    /* VISTA CELULAR (≤ 640px) */
     @media (max-width: 640px) {
-      .top-header {
-        flex-wrap: wrap;
-        padding: 7px 10px 5px 10px;
-        gap: 6px;
-      }
-      .doc-title-wrap {
-        width: 100%;
-        order: 1;
-      }
-      #docTitle {
-        max-width: none;
-        font-size: 14px;
-      }
+      .top-header { flex-wrap: wrap; padding: 7px 10px 5px 10px; gap: 6px; }
+      .doc-title-wrap { width: 100%; order: 1; }
+      #docTitle { max-width: none; font-size: 14px; }
       .header-icons {
         width: 100%;
         order: 2;
@@ -399,32 +418,12 @@
         border-top: 1px solid rgba(255,255,255,0.14);
         padding-top: 4px;
       }
-      .icon-action {
-        flex: 1;
-        height: 34px;
-      }
-      .ribbon {
-        padding: 5px 8px;
-        gap: 3px;
-      }
-      .tool-btn {
-        min-width: 34px;
-        height: 34px;
-      }
-      .workspace {
-        padding: 8px 6px 56px 6px;
-      }
+      .icon-action { flex: 1; height: 34px; }
+      .workspace { padding: 8px 6px 56px 6px; }
       .page-sheet {
         padding: 16px 14px 48px 14px;
         min-height: calc(100dvh - 165px);
         font-size: 14px;
-        line-height: 1.42;
-      }
-      .page-sheet table {
-        font-size: 12.5px;
-      }
-      .page-sheet td, .page-sheet th {
-        padding: 3px 4px;
       }
     }
 
@@ -442,7 +441,7 @@
       flex-shrink: 0;
     }
 
-    /* PANEL LATERAL DE DOCUMENTOS */
+    /* PANEL LATERAL DE DOCUMENTOS, ARCHIVADOS Y PAPELERA */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -455,8 +454,8 @@
     .docs-drawer {
       position: fixed;
       top: 0; left: 0; bottom: 0;
-      width: 320px;
-      max-width: 88vw;
+      width: 340px;
+      max-width: 90vw;
       background: #fff;
       z-index: 51;
       transform: translateX(-100%);
@@ -478,6 +477,28 @@
       gap: 8px;
     }
 
+    .drawer-tabs {
+      display: flex;
+      background: #f1f5f9;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .drawer-tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 9px 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+    }
+    .drawer-tab.active {
+      color: var(--word-navy);
+      border-bottom-color: var(--word-navy);
+      background: #fff;
+    }
+
     .drawer-list {
       flex: 1;
       overflow-y: auto;
@@ -493,59 +514,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
     .doc-item:hover { background: #f3f6fb; border-color: var(--word-navy); }
     .doc-item.active { background: #eff6ff; border-color: #2563eb; }
-    .doc-item-title { font-weight: 600; font-size: 14px; margin-bottom: 3px; word-break: break-word; }
+    .doc-item-title { font-weight: 600; font-size: 13.5px; margin-bottom: 3px; word-break: break-word; }
     .doc-item-meta { font-size: 11px; color: #64748b; }
 
-    /* CONFIRMACIÓN INLINE JUNTO AL BOTÓN DE BORRAR */
-    .del-actions {
+    .item-actions {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
       flex-shrink: 0;
     }
-    .btn-del-doc {
+    .btn-mini-icon {
       background: transparent;
-      color: #b91c1c;
       border: none;
       border-radius: 4px;
-      padding: 6px;
+      padding: 5px;
       cursor: pointer;
-      font-size: 15px;
-    }
-    .btn-del-doc:hover { background: #fee2e2; }
-
-    .btn-confirm-yes {
-      background: #dc2626;
-      color: #fff;
-      border: none;
-      border-radius: 4px;
-      width: 28px;
-      height: 28px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
-    }
-    .btn-confirm-no {
-      background: #e2e8f0;
+      font-size: 14px;
       color: #334155;
-      border: none;
-      border-radius: 4px;
-      width: 28px;
-      height: 28px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-grid;
-      place-items: center;
     }
+    .btn-mini-icon:hover { background: #e2e8f0; }
+    .btn-mini-icon.del { color: #b91c1c; }
+    .btn-mini-icon.del:hover { background: #fee2e2; }
 
-    /* MODAL COMPACTO DE CONFIGURACIÓN SHEETS */
+    /* MODAL CONFIGURACIÓN SHEETS */
     .sync-modal-backdrop {
       position: fixed;
       inset: 0;
@@ -564,25 +559,10 @@
       padding: 18px;
       box-shadow: 0 10px 28px rgba(0,0,0,0.25);
     }
-    .sync-modal-card h3 {
-      margin: 0 0 8px 0;
-      color: var(--word-navy);
-      font-size: 16px;
-    }
-    .sync-hint {
-      font-size: 12px;
-      color: #475569;
-      margin: 0 0 12px 0;
-      line-height: 1.4;
-    }
+    .sync-modal-card h3 { margin: 0 0 8px 0; color: var(--word-navy); font-size: 16px; }
+    .sync-hint { font-size: 12px; color: #475569; margin: 0 0 12px 0; line-height: 1.4; }
     .sync-field { margin-bottom: 10px; }
-    .sync-field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      color: #334155;
-    }
+    .sync-field label { display: block; font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #334155; }
     .sync-field input {
       width: 100%;
       padding: 9px 10px;
@@ -590,26 +570,12 @@
       border-radius: 6px;
       font-size: 13px;
     }
-    .sync-modal-btns {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
-    }
-    .btn-modal {
-      border: none;
-      border-radius: 6px;
-      padding: 9px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .sync-modal-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+    .btn-modal { border: none; border-radius: 6px; padding: 9px 14px; font-size: 13px; font-weight: 600; cursor: pointer; }
     .btn-modal-primary { background: var(--word-navy); color: #fff; }
     .btn-modal-sec { background: #e2e8f0; color: #1e293b; }
 
-    /* =========================================================
-       MODAL ATRIL / TELEPROMPTER (ESPACIADO Y ESCALA FLUIDA)
-       ========================================================= */
+    /* MODAL ATRIL */
     .atril-modal {
       position: fixed;
       inset: 0;
@@ -621,7 +587,6 @@
       user-select: none;
     }
     .atril-modal.open { display: flex; }
-
     .atril-hud-top {
       display: flex;
       align-items: center;
@@ -633,20 +598,8 @@
       z-index: 10001;
       min-height: 46px;
     }
-
-    .atril-left-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .atril-right-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-left: auto;
-    }
-
+    .atril-left-group, .atril-right-group { display: flex; align-items: center; gap: 6px; }
+    .atril-right-group { margin-left: auto; }
     .atril-tool-icon {
       background: transparent;
       border: 1px solid #cbd5e1;
@@ -656,12 +609,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
-    .atril-tool-icon:hover { background: #e2e8f0; }
-
     .crono-box {
       display: inline-flex;
       align-items: center;
@@ -672,24 +620,8 @@
       padding: 3px 8px;
       font-variant-numeric: tabular-nums;
     }
-    .crono-time {
-      font-size: 14px;
-      font-weight: 700;
-      color: #0f172a;
-      min-width: 44px;
-      text-align: center;
-    }
-    .crono-mini-btn {
-      background: transparent;
-      border: none;
-      color: #334155;
-      cursor: pointer;
-      padding: 2px 5px;
-      font-size: 13px;
-      border-radius: 4px;
-    }
-    .crono-mini-btn:hover { background: #e2e8f0; }
-
+    .crono-time { font-size: 14px; font-weight: 700; color: #0f172a; min-width: 44px; text-align: center; }
+    .crono-mini-btn { background: transparent; border: none; color: #334155; cursor: pointer; padding: 2px 5px; font-size: 13px; }
     .lock-icon-trigger {
       cursor: pointer;
       display: inline-flex;
@@ -699,30 +631,12 @@
       height: 32px;
       color: #334155;
       border-radius: 50%;
-      transition: color 0.15s, transform 0.1s;
     }
-    .lock-icon-trigger:active { transform: scale(0.9); }
     .lock-icon-trigger.locked { color: #dc2626; }
-    .lock-icon-trigger svg {
-      width: 20px; height: 20px;
-      stroke: currentColor; fill: none;
-      stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;
-    }
-
+    .lock-icon-trigger svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; }
     .atril-modal.is-locked .atril-hide-on-lock { display: none !important; }
-    .atril-modal.is-locked .atril-hud-top {
-      background: transparent;
-      border-bottom-color: transparent;
-    }
-
-    .atril-scroll-area {
-      flex: 1;
-      overflow-y: auto;
-      padding: 18px 18px 56px 18px;
-      position: relative;
-      touch-action: pan-y;
-    }
-
+    .atril-modal.is-locked .atril-hud-top { background: transparent; border-bottom-color: transparent; }
+    .atril-scroll-area { flex: 1; overflow-y: auto; padding: 18px 18px 56px 18px; touch-action: pan-y; }
     .atril-content {
       width: 100%;
       max-width: 820px;
@@ -730,43 +644,8 @@
       font-size: var(--atril-fs, 18px);
       line-height: 1.35;
       word-wrap: break-word;
-      overflow-wrap: break-word;
     }
-    .atril-content *:not(h1):not(h2):not(h3) {
-      font-size: inherit !important;
-      line-height: inherit !important;
-      max-width: 100% !important;
-    }
-    .atril-content h1 { font-size: 1.45em !important; line-height: 1.25 !important; }
-    .atril-content h2 { font-size: 1.28em !important; line-height: 1.28 !important; }
-    .atril-content h3 { font-size: 1.15em !important; line-height: 1.3 !important; }
-
-    .atril-content p, .atril-content div, .atril-content li {
-      margin-top: 0;
-      margin-bottom: 0.35em !important;
-    }
-    .atril-content p:empty,
-    .atril-content p > br:only-child {
-      line-height: 0.65 !important;
-      margin-bottom: 0.2em !important;
-    }
-    .atril-content hr {
-      margin: 0.5em 0 0.65em 0 !important;
-    }
-    .atril-content table {
-      width: 100% !important;
-      table-layout: fixed !important;
-      margin: 0.4em 0 !important;
-    }
-    .atril-content td, .atril-content th {
-      word-wrap: break-word;
-      overflow-wrap: break-word;
-    }
-
-    @media (max-width: 640px) {
-      .atril-scroll-area { padding: 14px 12px 48px 12px; }
-      .atril-content { line-height: 1.32; }
-    }
+    .atril-content *:not(h1):not(h2):not(h3) { font-size: inherit !important; line-height: inherit !important; max-width: 100% !important; }
 
     .toast {
       position: fixed;
@@ -788,29 +667,39 @@
 </head>
 <body>
 
-  <!-- CINTA PRINCIPAL SUPERIOR (AZUL MARINO) -->
+  <!-- CINTA SUPERIOR -->
   <header class="top-header">
     <div class="doc-title-wrap">
       <div class="word-badge">W</div>
       <input type="text" id="docTitle" placeholder="Nombre del documento..." value="Documento sin título" oninput="programarAutoguardado()">
-      <span class="sync-status" id="syncStatus" onclick="abrirModalSync()" title="Configurar o ver estado de sincronización">✓ Local</span>
+      <span class="sync-status" id="syncStatus" onclick="abrirModalSync()" title="Estado de sincronización">✓ Local</span>
     </div>
 
     <div class="header-icons">
-      <!-- Mis Documentos -->
-      <button class="icon-action" onclick="toggleDrawer()" title="Mis documentos">
+      <!-- Mis Documentos / Archivados / Papelera -->
+      <button class="icon-action" onclick="abrirDrawerTab('active')" title="Mis documentos">
         <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
       </button>
 
       <!-- Nuevo Documento -->
-      <button class="icon-action" onclick="nuevoDocumento()" title="Nuevo documento">
+      <button class="icon-action" onclick="nuevoDocumento()" title="Hoja nueva en blanco">
         <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
       </button>
 
-      <!-- Abrir Word o PDF -->
+      <!-- Archivar Documento Actual -->
+      <button class="icon-action" onclick="confirmarAccionCursor(event, 'archive', currentDocId)" title="Archivar este documento">
+        <svg viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>
+      </button>
+
+      <!-- Basurero: Vaciar hoja o Enviar a papelera -->
+      <button class="icon-action icon-danger" onclick="confirmarAccionCursor(event, 'trash_current', currentDocId)" title="Eliminar documento o vaciar hoja">
+        <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
+      </button>
+
+      <!-- Importar Word o PDF -->
       <label class="icon-action" title="Importar Word (.docx) o PDF (.pdf)">
         <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-        <input type="file" id="fileInput" accept=".docx,.pdf" style="display:none" onchange="importarArchivo(event)">
+        <input type="file" id="fileInput" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" style="display:none" onchange="importarArchivo(event)">
       </label>
 
       <!-- Descargar como .DOC -->
@@ -819,7 +708,7 @@
       </button>
 
       <!-- Sincronizar ahora con Google Sheets -->
-      <button class="icon-action" onclick="sincronizarConSheets(true)" title="Sincronizar ahora entre dispositivos">
+      <button class="icon-action" onclick="sincronizarConSheets(true)" title="Sincronizar entre dispositivos">
         <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
       </button>
 
@@ -828,14 +717,14 @@
         <svg viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
       </button>
 
-      <!-- Modo Atril / Teleprompter -->
+      <!-- Modo Atril -->
       <button class="icon-action icon-atril" onclick="abrirAtril()" title="Modo Atril">
         <svg viewBox="0 0 24 24"><path d="M6 3h12l2 6H4l2-6z"/><line x1="12" y1="9" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg>
       </button>
     </div>
   </header>
 
-  <!-- CINTA DE ÍCONOS DE EDICIÓN (AZUL CLARO) -->
+  <!-- CINTA DE EDICIÓN (SIN EL RECUADRO INNECESARIO DE "NORMAL") -->
   <div class="ribbon">
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('undo')" title="Deshacer">
       <svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
@@ -843,18 +732,11 @@
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('redo')" title="Rehacer">
       <svg viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
     </button>
-    <button class="tool-btn" id="btnFormatPainter" onmousedown="event.preventDefault(); activarCopiarFormato()" title="Copiar formato">
+    <button class="tool-btn" id="btnFormatPainter" onmousedown="event.preventDefault(); activarCopiarFormato()" title="Copiar formato (selecciona texto con formato y presiona aquí)">
       <svg viewBox="0 0 24 24"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5 4.5 15"/></svg>
     </button>
 
     <div class="ribbon-sep"></div>
-
-    <select class="tool-select" onchange="execCmd('formatBlock', this.value)" title="Estilo">
-      <option value="P">Normal</option>
-      <option value="H1">Título 1</option>
-      <option value="H2">Título 2</option>
-      <option value="H3">Título 3</option>
-    </select>
 
     <select class="tool-select" onchange="execCmd('fontName', this.value)" title="Fuente">
       <option value="Arial">Arial</option>
@@ -879,7 +761,7 @@
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('italic')" title="Cursiva"><i>K</i></button>
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('underline')" title="Subrayado"><u>S</u></button>
 
-    <button class="tool-btn" id="btnCaseMenu" onmousedown="event.preventDefault(); toggleRibbonPopover('casePopover', this)" title="Cambiar mayúsculas y minúsculas">
+    <button class="tool-btn" id="btnCaseMenu" onmousedown="event.preventDefault(); toggleRibbonPopover('casePopover', this)" title="Mayúsculas y minúsculas">
       <span style="font-weight:700; font-size:13px;">Aa</span>
     </button>
 
@@ -890,7 +772,7 @@
       </span>
     </button>
 
-    <button class="tool-btn" id="btnHiliteColor" onmousedown="event.preventDefault(); toggleRibbonPopover('hiliteColorPopover', this)" title="Color de resaltado">
+    <button class="tool-btn" id="btnHiliteColor" onmousedown="event.preventDefault(); toggleRibbonPopover('hiliteColorPopover', this)" title="Resaltado">
       <span style="display:flex; flex-direction:column; align-items:center; line-height:1;">
         🖍️
         <span class="color-bar-indicator" id="activeHiliteBar" style="background:#fef08a;"></span>
@@ -899,13 +781,13 @@
 
     <div class="ribbon-sep"></div>
 
-    <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyLeft')" title="Alinear a la izquierda">
+    <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyLeft')" title="Izquierda">
       <svg viewBox="0 0 24 24"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
     </button>
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyCenter')" title="Centrar">
       <svg viewBox="0 0 24 24"><line x1="18" y1="10" x2="6" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="18" y1="18" x2="6" y2="18"/></svg>
     </button>
-    <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyRight')" title="Alinear a la derecha">
+    <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyRight')" title="Derecha">
       <svg viewBox="0 0 24 24"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>
     </button>
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('justifyFull')" title="Justificar">
@@ -929,7 +811,7 @@
 
     <div class="ribbon-sep"></div>
 
-    <button class="tool-btn" id="btnTableMenu" onmousedown="event.preventDefault(); toggleRibbonPopover('tablePopover', this)" title="Insertar cuadro / tabla">
+    <button class="tool-btn" id="btnTableMenu" onmousedown="event.preventDefault(); toggleRibbonPopover('tablePopover', this)" title="Insertar tabla">
       <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
     </button>
 
@@ -942,6 +824,9 @@
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('removeFormat')" title="Limpiar formato">🧹</button>
   </div>
 
+  <!-- MINI POPOVER DE CONFIRMACIÓN JUNTO AL CURSOR -->
+  <div class="cursor-confirm-popover" id="cursorConfirmPopover"></div>
+
   <!-- POPOVERS -->
   <div class="ribbon-popover col-menu" id="casePopover">
     <button class="menu-opt-btn" onmousedown="event.preventDefault(); transformarMayusculas('upper')">MAYÚSCULAS</button>
@@ -951,19 +836,19 @@
   </div>
 
   <div class="ribbon-popover" id="textColorPopover">
-    <button class="swatch-btn" style="background:#111111;" onmousedown="event.preventDefault(); aplicarColorTexto('#111111')" title="Negro"></button>
-    <button class="swatch-btn" style="background:#185abd;" onmousedown="event.preventDefault(); aplicarColorTexto('#185abd')" title="Azul"></button>
-    <button class="swatch-btn" style="background:#dc2626;" onmousedown="event.preventDefault(); aplicarColorTexto('#dc2626')" title="Rojo"></button>
-    <button class="swatch-btn" style="background:#16a34a;" onmousedown="event.preventDefault(); aplicarColorTexto('#16a34a')" title="Verde"></button>
-    <button class="swatch-btn" style="background:#d97706;" onmousedown="event.preventDefault(); aplicarColorTexto('#d97706')" title="Naranja"></button>
+    <button class="swatch-btn" style="background:#111111;" onmousedown="event.preventDefault(); aplicarColorTexto('#111111')"></button>
+    <button class="swatch-btn" style="background:#185abd;" onmousedown="event.preventDefault(); aplicarColorTexto('#185abd')"></button>
+    <button class="swatch-btn" style="background:#dc2626;" onmousedown="event.preventDefault(); aplicarColorTexto('#dc2626')"></button>
+    <button class="swatch-btn" style="background:#16a34a;" onmousedown="event.preventDefault(); aplicarColorTexto('#16a34a')"></button>
+    <button class="swatch-btn" style="background:#d97706;" onmousedown="event.preventDefault(); aplicarColorTexto('#d97706')"></button>
   </div>
 
   <div class="ribbon-popover" id="hiliteColorPopover">
-    <button class="swatch-btn" style="background:#fef08a;" onmousedown="event.preventDefault(); aplicarResaltado('#fef08a')" title="Amarillo"></button>
-    <button class="swatch-btn" style="background:#bbf7d0;" onmousedown="event.preventDefault(); aplicarResaltado('#bbf7d0')" title="Verde claro"></button>
-    <button class="swatch-btn" style="background:#bae6fd;" onmousedown="event.preventDefault(); aplicarResaltado('#bae6fd')" title="Celeste"></button>
-    <button class="swatch-btn" style="background:#fbcfe8;" onmousedown="event.preventDefault(); aplicarResaltado('#fbcfe8')" title="Rosado"></button>
-    <button class="swatch-btn" style="background:#ffffff;" onmousedown="event.preventDefault(); aplicarResaltado('transparent')" title="Sin resaltado">✕</button>
+    <button class="swatch-btn" style="background:#fef08a;" onmousedown="event.preventDefault(); aplicarResaltado('#fef08a')"></button>
+    <button class="swatch-btn" style="background:#bbf7d0;" onmousedown="event.preventDefault(); aplicarResaltado('#bbf7d0')"></button>
+    <button class="swatch-btn" style="background:#bae6fd;" onmousedown="event.preventDefault(); aplicarResaltado('#bae6fd')"></button>
+    <button class="swatch-btn" style="background:#fbcfe8;" onmousedown="event.preventDefault(); aplicarResaltado('#fbcfe8')"></button>
+    <button class="swatch-btn" style="background:#ffffff;" onmousedown="event.preventDefault(); aplicarResaltado('transparent')">✕</button>
   </div>
 
   <div class="ribbon-popover col-menu" id="tablePopover" style="min-width:auto;">
@@ -971,7 +856,7 @@
     <div class="table-grid-picker" id="tableGridPicker"></div>
   </div>
 
-  <!-- BARRAS FLOTANTES CONTEXTUALES -->
+  <!-- BARRAS CONTEXTUALES -->
   <div class="context-bar" id="tableContextBar">
     <span>Tabla:</span>
     <button class="ctx-btn" onclick="tablaAgregarFila()">+ Fila</button>
@@ -991,42 +876,44 @@
     <button class="ctx-btn" style="background:#dc2626;" onclick="eliminarImagenSeleccionada()">🗑️</button>
   </div>
 
-  <!-- ÁREA DE TRABAJO -->
+  <!-- HOJA DE DOCUMENTO -->
   <main class="workspace">
     <div id="editor" class="page-sheet" contenteditable="true" oninput="onEditorInput()">
-      <h2>Documento listo</h2>
-      <p>Tu app funciona <b>100 % sin internet</b> y sincroniza automáticamente con Google Sheets cuando hay conexión.</p>
+      <p><br></p>
     </div>
   </main>
 
   <!-- BARRA INFERIOR -->
   <footer class="status-bar">
-    <span id="wordStats">0 palabras · ~0 min de lectura</span>
+    <span id="wordStats">0 palabras · ~0 min</span>
     <span id="offlineIndicator">Listo</span>
   </footer>
 
-  <!-- DRAWER DE DOCUMENTOS GUARDADOS -->
+  <!-- DRAWER DE DOCUMENTOS / ARCHIVADOS / PAPELERA -->
   <div class="drawer-backdrop" id="drawerBackdrop" onclick="cerrarDrawer()"></div>
   <aside class="docs-drawer" id="docsDrawer">
     <div class="drawer-head">
-      <span>Mis Documentos</span>
+      <span>Gestor de Documentos</span>
       <div style="display:flex; align-items:center; gap:4px;">
-        <button class="icon-action" onclick="sincronizarConSheets(true)" title="Actualizar lista">
+        <button class="icon-action" onclick="sincronizarConSheets(true)" title="Sincronizar con Sheets">
           <svg viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
         </button>
         <button class="icon-action" onclick="cerrarDrawer()" title="Cerrar">✕</button>
       </div>
     </div>
-    <div class="drawer-list" id="docsList">
-      <p style="color:#666; font-size:13px;">Cargando...</p>
+    <div class="drawer-tabs">
+      <button class="drawer-tab active" id="tabActive" onclick="cambiarTabDrawer('active')">Activos</button>
+      <button class="drawer-tab" id="tabArchived" onclick="cambiarTabDrawer('archived')">Archivados</button>
+      <button class="drawer-tab" id="tabTrash" onclick="cambiarTabDrawer('trash')">Papelera</button>
     </div>
+    <div class="drawer-list" id="docsList"></div>
   </aside>
 
   <!-- MODAL CONEXIÓN GOOGLE SHEETS -->
   <div class="sync-modal-backdrop" id="syncModal" onclick="if(event.target===this) cerrarModalSync()">
     <div class="sync-modal-card">
       <h3>Sincronización con Google Sheets</h3>
-      <p class="sync-hint">Pega la misma URL <b>/exec</b> en tus dispositivos (o guárdala en <code>DEFAULT_SHEETS_URL</code> en GitHub) para que tus archivos se compartan automáticamente entre celular, tablet y PC.</p>
+      <p class="sync-hint">Pega la misma URL <b>/exec</b> en tus dispositivos (o guárdala en <code>DEFAULT_SHEETS_URL</code> en GitHub) para compartir exactamente los mismos documentos en tiempo real.</p>
       <div class="sync-field">
         <label>URL de Aplicación Web (Apps Script /exec)</label>
         <input type="url" id="inputSheetsUrl" placeholder="https://script.google.com/macros/s/.../exec">
@@ -1042,32 +929,25 @@
     </div>
   </div>
 
-  <!-- MODAL ATRIL / TELEPROMPTER -->
+  <!-- MODAL ATRIL -->
   <section class="atril-modal" id="atrilModal">
     <div class="atril-hud-top">
       <div class="atril-left-group atril-hide-on-lock">
         <button class="atril-tool-icon" onclick="ajustarFuenteAtril(-2)">A-</button>
         <button class="atril-tool-icon" onclick="ajustarFuenteAtril(2)">A+</button>
       </div>
-
       <div class="atril-right-group">
         <div class="crono-box" id="cronoGroup">
           <span class="crono-time" id="cronoDisplay">00:00</span>
-          <button class="crono-mini-btn" onclick="toggleCrono()" id="btnCronoToggle" title="Iniciar/Pausar">▶</button>
-          <button class="crono-mini-btn" onclick="resetCrono()" title="Reiniciar">↺</button>
+          <button class="crono-mini-btn" onclick="toggleCrono()" id="btnCronoToggle">▶</button>
+          <button class="crono-mini-btn" onclick="resetCrono()">↺</button>
         </div>
-
-        <span class="lock-icon-trigger" id="btnCandado" onclick="toggleCandado()" title="Bloquear/Desbloquear pantalla">
-          <svg id="lockSvg" viewBox="0 0 24 24">
-            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-            <path d="M7 11V7a5 5 0 0 1 9.9-1"/>
-          </svg>
+        <span class="lock-icon-trigger" id="btnCandado" onclick="toggleCandado()">
+          <svg id="lockSvg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/></svg>
         </span>
-
-        <button class="atril-tool-icon atril-hide-on-lock" onclick="cerrarAtril()" title="Salir">✕</button>
+        <button class="atril-tool-icon atril-hide-on-lock" onclick="cerrarAtril()">✕</button>
       </div>
     </div>
-
     <div class="atril-scroll-area" id="atrilScrollArea">
       <div class="atril-content" id="atrilContent"></div>
     </div>
@@ -1076,31 +956,32 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // PEGA AQUÍ TU URL DE APPS SCRIPT (/exec) PARA QUE PC, CELULAR Y TABLET SINCRONICEN SOLOS:
+    // PEGA AQUÍ TU URL DE APPS SCRIPT (/exec) PARA SINCRONIZAR TODOS TUS DISPOSITIVOS AUTOMÁTICAMENTE:
     const DEFAULT_SHEETS_URL = '';
     const DEFAULT_SECRET_KEY = 'DocAtril2026';
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
     }
-
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('SW:', err));
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
     }
 
     let currentDocId = 'doc_' + Date.now();
     let docsCache = [];
+    let currentDrawerTab = 'active';
     let autoSaveTimer = null;
     let isSyncing = false;
+    let pendingSyncAgain = false;
 
     let copiedFormat = null;
     let activeTableCell = null;
     let activeImageEl = null;
 
     /* =========================================================
-       BASE DE DATOS LOCAL OFFLINE (INDEXEDDB) + SYNC SHEETS
+       INDEXEDDB + SINCRONIZACIÓN REAL CON GOOGLE SHEETS
        ========================================================= */
     const DB_NAME = 'DocAtrilOfflineDB';
     const STORE_NAME = 'docs';
@@ -1193,7 +1074,7 @@
       if (!navigator.onLine) {
         offlineEl.textContent = '📴 Sin internet (modo offline)';
         setSyncStatus('📴 Offline');
-        if (manual) showToast('Sin conexión a internet. Tus cambios se subirán al reconectar.');
+        if (manual) showToast('Sin conexión. Se sincronizará al reconectar.');
         return;
       }
 
@@ -1208,16 +1089,23 @@
         return;
       }
 
-      if (isSyncing) return;
+      if (isSyncing) {
+        pendingSyncAgain = true;
+        return;
+      }
       isSyncing = true;
+      pendingSyncAgain = false;
       setSyncStatus('🔄 Sincronizando...');
 
       try {
         const localAll = await dbGetAll();
 
-        // 1. Subir documentos pendientes o eliminados
+        // 1. Subir cambios locales pendientes o borrados definitivos
         for (const item of localAll) {
           if (item.syncStatus === 'pending') {
+            if ((item.contenido || '').length > 48000) {
+              showToast('Aviso: el documento es muy pesado para una celda de Sheets; reduce el tamaño de imágenes.', 3500);
+            }
             const res = await fetch(cfg.url, {
               method: 'POST',
               redirect: 'follow',
@@ -1229,6 +1117,7 @@
                   id: item.id,
                   titulo: item.titulo,
                   contenido: item.contenido,
+                  estado: item.estado || 'active',
                   updatedAt: item.updatedAt,
                   palabras: item.palabras
                 }
@@ -1259,7 +1148,7 @@
           }
         }
 
-        // 2. Descargar lista actualizada desde Google Sheets sin caché
+        // 2. Descargar lista actualizada desde Google Sheets
         const listUrl = `${cfg.url}?action=list&key=${encodeURIComponent(cfg.key)}&_t=${Date.now()}`;
         const listRes = await fetch(listUrl, { method: 'GET', redirect: 'follow', cache: 'no-store' });
         const listJson = await listRes.json();
@@ -1272,10 +1161,10 @@
           for (const rDoc of listJson.data) {
             const lDoc = localMap.get(rDoc.id);
             if (!lDoc) {
-              await dbPut({ ...rDoc, syncStatus: 'synced' });
-            } else if (lDoc.syncStatus === 'synced' && (rDoc.updatedAt || '') > (lDoc.updatedAt || '')) {
-              await dbPut({ ...rDoc, syncStatus: 'synced' });
-              if (rDoc.id === currentDocId) {
+              await dbPut({ ...rDoc, estado: rDoc.estado || 'active', syncStatus: 'synced' });
+            } else if (lDoc.syncStatus === 'synced' && (rDoc.updatedAt || '') >= (lDoc.updatedAt || '')) {
+              await dbPut({ ...rDoc, estado: rDoc.estado || lDoc.estado || 'active', syncStatus: 'synced' });
+              if (rDoc.id === currentDocId && document.activeElement !== document.getElementById('editor')) {
                 document.getElementById('docTitle').value = rDoc.titulo;
                 document.getElementById('editor').innerHTML = rDoc.contenido;
                 actualizarEstadisticas();
@@ -1283,16 +1172,26 @@
             }
           }
 
+          // Eliminar localmente los que fueron borrados desde otro dispositivo
           for (const lDoc of updatedLocal) {
             if (lDoc.syncStatus === 'synced' && !remoteIds.has(lDoc.id)) {
               await dbDelete(lDoc.id);
+              if (lDoc.id === currentDocId) vaciarHojaSinCrearNuevo();
             }
           }
         } else if (listJson.status === 'error') {
-          throw new Error(listJson.message || 'Clave incorrecta');
+          throw new Error(listJson.message || 'Error en Apps Script');
         }
 
         await cargarDocumentosLocales();
+
+        // Si el documento actual está vacío y existen documentos sincronizados en Sheets, abrir el más reciente
+        const editorEmpty = document.getElementById('editor').innerText.trim() === '';
+        const activos = docsCache.filter(d => (d.estado || 'active') === 'active');
+        if (editorEmpty && activos.length > 0 && !docsCache.some(d => d.id === currentDocId)) {
+          abrirDocumento(activos[0].id);
+        }
+
         setSyncStatus('✓ Sincronizado');
         if (manual) showToast(`Sincronizado (${docsCache.length} documentos)`, 1800);
       } catch (err) {
@@ -1301,6 +1200,9 @@
         if (manual) showToast('Error al sincronizar: ' + err.message, 3200);
       } finally {
         isSyncing = false;
+        if (pendingSyncAgain) {
+          setTimeout(() => sincronizarConSheets(false), 300);
+        }
       }
     }
 
@@ -1310,7 +1212,7 @@
 
       const lastId = localStorage.getItem('docatril_active_id');
       if (lastId && docsCache.length) {
-        const found = docsCache.find(d => d.id === lastId);
+        const found = docsCache.find(d => d.id === lastId && (d.estado || 'active') === 'active');
         if (found) {
           currentDocId = found.id;
           document.getElementById('docTitle').value = found.titulo;
@@ -1326,16 +1228,19 @@
       configurarNavegacionGlobal();
       sincronizarConSheets(false);
 
-      // Sincronizar automáticamente al volver a la pestaña/app y cada 25 segundos
       document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') sincronizarConSheets(false);
+        if (document.visibilityState === 'hidden' && autoSaveTimer) {
+          guardarDocumentoOfflineYSheets();
+        } else if (document.visibilityState === 'visible') {
+          sincronizarConSheets(false);
+        }
       });
       window.addEventListener('focus', () => sincronizarConSheets(false));
       setInterval(() => {
         if (document.visibilityState === 'visible' && navigator.onLine) {
           sincronizarConSheets(false);
         }
-      }, 25000);
+      }, 20000);
     });
 
     window.addEventListener('online', () => {
@@ -1357,7 +1262,143 @@
     }
 
     /* =========================================================
-       EDITOR TIPO WORD: FORMATO, COPIAR FORMATO, MAYÚSCULAS
+       MINI POPOVER DE CONFIRMACIÓN JUNTO AL CURSOR / BOTÓN
+       ========================================================= */
+    function confirmarAccionCursor(event, tipo, docId) {
+      event.stopPropagation();
+      const pop = document.getElementById('cursorConfirmPopover');
+      const rect = event.currentTarget.getBoundingClientRect();
+
+      let html = '';
+      if (tipo === 'trash_current') {
+        html = `
+          <span>¿Borrar o vaciar?</span>
+          <button class="pop-btn-yes ok" onclick="ejecutarVaciarHoja()">Vaciar hoja</button>
+          <button class="pop-btn-yes" onclick="cambiarEstadoDoc('${docId}', 'trash')">A papelera</button>
+          <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
+        `;
+      } else if (tipo === 'archive') {
+        html = `
+          <span>¿Archivar documento?</span>
+          <button class="pop-btn-yes ok" onclick="cambiarEstadoDoc('${docId}', 'archived')">✓</button>
+          <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
+        `;
+      } else if (tipo === 'restore') {
+        html = `
+          <span>¿Restaurar?</span>
+          <button class="pop-btn-yes ok" onclick="cambiarEstadoDoc('${docId}', 'active')">✓</button>
+          <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
+        `;
+      } else if (tipo === 'delete_forever') {
+        html = `
+          <span>¿Eliminar definitivamente?</span>
+          <button class="pop-btn-yes" onclick="eliminarDefinitivamente('${docId}')">✓</button>
+          <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
+        `;
+      }
+
+      pop.innerHTML = html;
+      pop.classList.add('open');
+
+      const popW = pop.offsetWidth || 220;
+      const left = Math.min(Math.max(8, rect.left - popW / 2 + rect.width / 2), window.innerWidth - popW - 8);
+      const top = Math.min(rect.bottom + 6, window.innerHeight - 50);
+
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+    }
+
+    function cerrarConfirmCursor() {
+      document.getElementById('cursorConfirmPopover').classList.remove('open');
+    }
+
+    document.addEventListener('mousedown', (e) => {
+      if (!e.target.closest('#cursorConfirmPopover')) {
+        cerrarConfirmCursor();
+      }
+      if (!e.target.closest('.ribbon-popover') && !e.target.closest('.tool-btn')) {
+        cerrarPopoversRibbon();
+      }
+    });
+
+    function ejecutarVaciarHoja() {
+      cerrarConfirmCursor();
+      document.getElementById('editor').innerHTML = '<p><br></p>';
+      ocultarBarrasContextuales();
+      actualizarEstadisticas();
+      programarAutoguardado();
+      showToast('Hoja vaciada', 1500);
+    }
+
+    function vaciarHojaSinCrearNuevo() {
+      currentDocId = 'doc_' + Date.now();
+      localStorage.setItem('docatril_active_id', currentDocId);
+      document.getElementById('docTitle').value = 'Documento sin título';
+      document.getElementById('editor').innerHTML = '<p><br></p>';
+      ocultarBarrasContextuales();
+      actualizarEstadisticas();
+    }
+
+    async function cambiarEstadoDoc(id, nuevoEstado) {
+      cerrarConfirmCursor();
+      const all = await dbGetAll();
+      let target = all.find(d => d.id === id);
+
+      if (!target && id === currentDocId) {
+        target = {
+          id: currentDocId,
+          titulo: document.getElementById('docTitle').value.trim() || 'Documento sin título',
+          contenido: document.getElementById('editor').innerHTML,
+          palabras: actualizarEstadisticas()
+        };
+      }
+
+      if (target) {
+        target.estado = nuevoEstado;
+        target.updatedAt = new Date().toISOString();
+        target.syncStatus = 'pending';
+        await dbPut(target);
+      }
+
+      if (id === currentDocId && nuevoEstado !== 'active') {
+        vaciarHojaSinCrearNuevo();
+      }
+
+      await cargarDocumentosLocales();
+
+      const mensajes = {
+        archived: 'Documento archivado',
+        trash: 'Movido a la papelera',
+        active: 'Documento restaurado'
+      };
+      showToast(mensajes[nuevoEstado] || 'Actualizado', 1700);
+
+      if (navigator.onLine && getSheetsConfig().url) {
+        sincronizarConSheets(false);
+      }
+    }
+
+    async function eliminarDefinitivamente(id) {
+      cerrarConfirmCursor();
+      const all = await dbGetAll();
+      const target = all.find(d => d.id === id);
+      if (target) {
+        target.syncStatus = 'deleted';
+        await dbPut(target);
+      }
+      if (id === currentDocId) {
+        vaciarHojaSinCrearNuevo();
+      }
+      await cargarDocumentosLocales();
+      showToast('Eliminado definitivamente de la app y Sheets', 2000);
+
+      if (navigator.onLine && getSheetsConfig().url) {
+        sincronizarConSheets(false);
+      }
+    }
+
+    /* =========================================================
+       EDITOR WORD: COPIAR FORMATO REAL Y PREVENT ENTER BORDER CLONE
        ========================================================= */
     function execCmd(command, value = null) {
       document.execCommand(command, false, value);
@@ -1381,12 +1422,6 @@
     function cerrarPopoversRibbon() {
       document.querySelectorAll('.ribbon-popover').forEach(p => p.classList.remove('open'));
     }
-
-    document.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('.ribbon-popover') && !e.target.closest('.tool-btn')) {
-        cerrarPopoversRibbon();
-      }
-    });
 
     function aplicarColorTexto(hex) {
       execCmd('foreColor', hex);
@@ -1425,30 +1460,26 @@
       }
 
       const sel = window.getSelection();
-      if (!sel.rangeCount) {
-        showToast('Coloca el cursor sobre un texto con formato primero');
+      if (!sel.rangeCount || !document.getElementById('editor').contains(sel.anchorNode)) {
+        showToast('Selecciona o pon el cursor sobre el texto con formato primero');
         return;
       }
 
-      let node = sel.anchorNode;
-      if (node && node.nodeType === 3) node = node.parentElement;
-      if (!node || !document.getElementById('editor').contains(node)) {
-        showToast('Selecciona un texto dentro del documento');
-        return;
-      }
-
+      let node = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
       const cs = window.getComputedStyle(node);
+
       copiedFormat = {
-        fontWeight: cs.fontWeight,
-        fontStyle: cs.fontStyle,
-        textDecorationLine: cs.textDecorationLine,
-        color: cs.color,
-        backgroundColor: cs.backgroundColor,
-        fontFamily: cs.fontFamily,
+        bold: document.queryCommandState('bold'),
+        italic: document.queryCommandState('italic'),
+        underline: document.queryCommandState('underline'),
+        foreColor: document.queryCommandValue('foreColor') || cs.color,
+        hiliteColor: document.queryCommandValue('hiliteColor') || cs.backgroundColor,
+        fontName: document.queryCommandValue('fontName') || cs.fontFamily,
         fontSize: cs.fontSize
       };
+
       btn.classList.add('active-tool');
-      showToast('Selecciona el texto donde deseas aplicar el formato');
+      showToast('Ahora selecciona el texto destino para pegar el formato');
     }
 
     function aplicarFormatoCopiado() {
@@ -1459,26 +1490,23 @@
       const range = sel.getRangeAt(0);
       if (!document.getElementById('editor').contains(range.commonAncestorContainer)) return;
 
-      const span = document.createElement('span');
-      span.style.fontWeight = copiedFormat.fontWeight;
-      span.style.fontStyle = copiedFormat.fontStyle;
-      span.style.textDecoration = copiedFormat.textDecorationLine;
-      span.style.color = copiedFormat.color;
-      if (copiedFormat.backgroundColor && copiedFormat.backgroundColor !== 'rgba(0, 0, 0, 0)') {
-        span.style.backgroundColor = copiedFormat.backgroundColor;
-      }
-      span.style.fontFamily = copiedFormat.fontFamily;
-      span.style.fontSize = copiedFormat.fontSize;
+      document.execCommand('removeFormat', false, null);
 
-      try {
-        const frag = range.extractContents();
-        span.appendChild(frag);
-        range.insertNode(span);
-      } catch (e) {}
+      if (copiedFormat.bold) document.execCommand('bold', false, null);
+      if (copiedFormat.italic) document.execCommand('italic', false, null);
+      if (copiedFormat.underline) document.execCommand('underline', false, null);
+      if (copiedFormat.foreColor) document.execCommand('foreColor', false, copiedFormat.foreColor);
+      if (copiedFormat.hiliteColor && copiedFormat.hiliteColor !== 'rgba(0, 0, 0, 0)' && copiedFormat.hiliteColor !== 'transparent') {
+        document.execCommand('hiliteColor', false, copiedFormat.hiliteColor);
+      }
+      if (copiedFormat.fontName) {
+        document.execCommand('fontName', false, copiedFormat.fontName.replace(/['"]/g, '').split(',')[0]);
+      }
 
       copiedFormat = null;
       document.getElementById('btnFormatPainter').classList.remove('active-tool');
       programarAutoguardado();
+      showToast('Formato aplicado', 1200);
     }
 
     function transformarMayusculas(modo) {
@@ -1503,7 +1531,7 @@
     }
 
     /* =========================================================
-       CUADROS / TABLAS, PEGADO EXCEL E IMÁGENES
+       TABLAS E IMÁGENES
        ========================================================= */
     function inicializarSelectorTablas() {
       const picker = document.getElementById('tableGridPicker');
@@ -1634,7 +1662,7 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 820;
+          const maxW = 540;
           let w = img.width;
           let h = img.height;
           if (w > maxW) {
@@ -1646,7 +1674,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.68);
           document.getElementById('editor').focus();
           document.execCommand('insertHTML', false, `<img src="${dataUrl}" style="width:100%; max-width:${w}px;">`);
           programarAutoguardado();
@@ -1681,11 +1709,33 @@
     function configurarEventosEditor() {
       const editor = document.getElementById('editor');
 
+      // Evita que al presionar Enter se dupliquen bordes inferiores en párrafos nuevos
+      editor.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          setTimeout(() => {
+            const sel = window.getSelection();
+            if (sel && sel.anchorNode) {
+              const el = sel.anchorNode.nodeType === 3 ? sel.anchorNode.parentElement : sel.anchorNode;
+              const p = el ? el.closest('p, div') : null;
+              if (p && p !== editor) {
+                p.style.borderBottom = 'none';
+                p.style.paddingBottom = '';
+              }
+            }
+          }, 0);
+        }
+      });
+
       editor.addEventListener('mouseup', () => { if (copiedFormat) aplicarFormatoCopiado(); });
-      editor.addEventListener('touchend', () => { if (copiedFormat) setTimeout(aplicarFormatoCopiado, 50); });
+      editor.addEventListener('touchend', () => { if (copiedFormat) setTimeout(aplicarFormatoCopiado, 60); });
 
       editor.addEventListener('click', (e) => {
         ocultarBarrasContextuales();
+        if (e.target.tagName === 'HR') {
+          e.target.remove();
+          programarAutoguardado();
+          return;
+        }
         const img = e.target.closest('img');
         if (img) {
           activeImageEl = img;
@@ -1767,7 +1817,7 @@
     }
 
     /* =========================================================
-       CONVERSOR DE ALTA FIDELIDAD PARA WORD (.DOCX) Y PDF (.PDF)
+       CONVERSOR WORD (.DOCX) Y PDF (.PDF) SIN BORDES CLONABLES
        ========================================================= */
     async function importarArchivo(event) {
       const file = event.target.files[0];
@@ -1818,13 +1868,11 @@
       if (!el) return [];
       return Array.from(el.childNodes).filter(n => n.nodeType === 1 && n.localName === localName);
     }
-
     function xmlFirst(el, localName) {
       if (!el) return null;
       const list = el.getElementsByTagNameNS('*', localName);
       return list.length ? list[0] : null;
     }
-
     function xmlAttr(el, name) {
       if (!el) return null;
       return el.getAttribute('w:' + name) || el.getAttribute(name);
@@ -1847,20 +1895,6 @@
         });
       }
 
-      let defaultFont = 'Arial';
-      let defaultFontSizePt = 11;
-      const stylesFile = zip.file('word/styles.xml');
-      if (stylesFile) {
-        const stylesXml = parser.parseFromString(await stylesFile.async('string'), 'application/xml');
-        const docDefaults = xmlFirst(stylesXml, 'docDefaults');
-        if (docDefaults) {
-          const rFonts = xmlFirst(docDefaults, 'rFonts');
-          if (rFonts) defaultFont = xmlAttr(rFonts, 'ascii') || defaultFont;
-          const sz = xmlFirst(docDefaults, 'sz');
-          if (sz && xmlAttr(sz, 'val')) defaultFontSizePt = Number(xmlAttr(sz, 'val')) / 2;
-        }
-      }
-
       const imageCache = {};
       async function getImageDataUrl(rId) {
         if (imageCache[rId]) return imageCache[rId];
@@ -1880,17 +1914,13 @@
       async function renderRun(rEl) {
         const rPr = xmlFirst(rEl, 'rPr');
         let styles = [];
-        let isBold = false;
-        let isItalic = false;
-        let isUnderline = false;
+        let isBold = false, isItalic = false, isUnderline = false;
 
         if (rPr) {
           const b = xmlFirst(rPr, 'b');
           if (b && xmlAttr(b, 'val') !== '0' && xmlAttr(b, 'val') !== 'false') isBold = true;
-
           const it = xmlFirst(rPr, 'i');
           if (it && xmlAttr(it, 'val') !== '0' && xmlAttr(it, 'val') !== 'false') isItalic = true;
-
           const u = xmlFirst(rPr, 'u');
           if (u && xmlAttr(u, 'val') !== 'none') isUnderline = true;
 
@@ -1899,50 +1929,29 @@
             const cVal = xmlAttr(color, 'val');
             if (cVal && cVal !== 'auto') styles.push(`color:#${cVal};`);
           }
-
           const hl = xmlFirst(rPr, 'highlight');
           if (hl && xmlAttr(hl, 'val') && xmlAttr(hl, 'val') !== 'none') {
             styles.push(`background-color:${xmlAttr(hl, 'val')};`);
           }
-
-          const shd = xmlFirst(rPr, 'shd');
-          if (shd && xmlAttr(shd, 'fill') && xmlAttr(shd, 'fill') !== 'auto') {
-            styles.push(`background-color:#${xmlAttr(shd, 'fill')};`);
-          }
-
           const sz = xmlFirst(rPr, 'sz');
           if (sz && xmlAttr(sz, 'val')) {
             const pt = Number(xmlAttr(sz, 'val')) / 2;
-            if (pt && pt !== defaultFontSizePt) styles.push(`font-size:${pt}pt;`);
-          }
-
-          const rFonts = xmlFirst(rPr, 'rFonts');
-          if (rFonts) {
-            const fName = xmlAttr(rFonts, 'ascii') || xmlAttr(rFonts, 'hAnsi');
-            if (fName && fName !== defaultFont) styles.push(`font-family:'${fName}',sans-serif;`);
+            if (pt && pt !== 11) styles.push(`font-size:${pt}pt;`);
           }
         }
 
         let content = '';
         for (const child of Array.from(rEl.childNodes)) {
           if (child.nodeType !== 1) continue;
-          if (child.localName === 't') {
-            content += escapeHtml(child.textContent);
-          } else if (child.localName === 'tab') {
-            content += '<span style="display:inline-block; min-width:24px;">&nbsp;&nbsp;&nbsp;</span>';
-          } else if (child.localName === 'br') {
-            content += '<br>';
-          } else if (child.localName === 'drawing') {
+          if (child.localName === 't') content += escapeHtml(child.textContent);
+          else if (child.localName === 'tab') content += '&nbsp;&nbsp;&nbsp;';
+          else if (child.localName === 'br') content += '<br>';
+          else if (child.localName === 'drawing') {
             const blip = xmlFirst(child, 'blip');
             const embedId = blip ? (blip.getAttribute('r:embed') || blip.getAttribute('embed')) : null;
             if (embedId) {
               const dataUrl = await getImageDataUrl(embedId);
-              if (dataUrl) {
-                const extent = xmlFirst(child, 'extent');
-                const cx = extent ? Number(extent.getAttribute('cx')) : 0;
-                const widthStyle = cx > 0 ? `width:${Math.min(Math.round(cx / 9525), 700)}px;` : 'max-width:100%;';
-                content += `<img src="${dataUrl}" style="${widthStyle} height:auto;">`;
-              }
+              if (dataUrl) content += `<img src="${dataUrl}" style="max-width:100%; height:auto;">`;
             }
           }
         }
@@ -1967,149 +1976,64 @@
           else if (alignVal === 'right') pStyles.push('text-align:right;');
           else if (alignVal === 'both' || alignVal === 'distribute') pStyles.push('text-align:justify;');
 
-          const ind = xmlFirst(pPr, 'ind');
-          if (ind) {
-            const leftTwips = Number(xmlAttr(ind, 'left') || xmlAttr(ind, 'start') || 0);
-            const firstTwips = Number(xmlAttr(ind, 'firstLine') || 0);
-            if (leftTwips > 0) pStyles.push(`margin-left:${Math.round(leftTwips / 20)}pt;`);
-            if (firstTwips > 0) pStyles.push(`text-indent:${Math.round(firstTwips / 20)}pt;`);
-          }
-
-          const spacing = xmlFirst(pPr, 'spacing');
-          if (spacing) {
-            const before = xmlAttr(spacing, 'before');
-            const after = xmlAttr(spacing, 'after');
-            if (before !== null) pStyles.push(`margin-top:${Math.round(Number(before) / 20)}pt;`);
-            if (after !== null) pStyles.push(`margin-bottom:${Math.round(Number(after) / 20)}pt;`);
-          } else if (inTableCell) {
-            pStyles.push('margin-bottom:2pt;');
-          }
-
-          const pBdr = xmlFirst(pPr, 'pBdr');
-          if (pBdr) {
-            const bottom = xmlFirst(pBdr, 'bottom');
-            if (bottom && xmlAttr(bottom, 'val') !== 'none') {
-              pStyles.push('border-bottom:1.5px solid #111; padding-bottom:4pt;');
-            }
-          }
-
           if (xmlFirst(pPr, 'numPr')) isBullet = true;
-        } else if (inTableCell) {
-          pStyles.push('margin-bottom:2pt;');
         }
 
         let innerHtml = '';
         for (const child of Array.from(pEl.childNodes)) {
           if (child.nodeType !== 1) continue;
-          if (child.localName === 'r') {
-            innerHtml += await renderRun(child);
-          } else if (child.localName === 'hyperlink') {
-            for (const hr of xmlChildren(child, 'r')) {
-              innerHtml += await renderRun(hr);
-            }
+          if (child.localName === 'r') innerHtml += await renderRun(child);
+          else if (child.localName === 'hyperlink') {
+            for (const hr of xmlChildren(child, 'r')) innerHtml += await renderRun(hr);
           }
         }
 
         if (!innerHtml.trim()) {
-          return inTableCell ? '' : '<p style="margin-bottom:4pt;"><br></p>';
+          return inTableCell ? '' : '<p><br></p>';
         }
 
         const prefix = isBullet ? '• ' : '';
         const styleAttr = pStyles.length ? ` style="${pStyles.join('')}"` : '';
+        // NO agregamos border-bottom al <p> para que al dar Enter jamás se clonen líneas negras
         return `<p${styleAttr}>${prefix}${innerHtml}</p>`;
       }
 
       async function renderTable(tblEl) {
         const tblPr = xmlFirst(tblEl, 'tblPr');
         let hasBorders = false;
-
         if (tblPr) {
           const tblBorders = xmlFirst(tblPr, 'tblBorders');
           if (tblBorders) {
             ['top', 'bottom', 'left', 'right', 'insideH', 'insideV'].forEach(side => {
               const b = xmlFirst(tblBorders, side);
-              if (b) {
-                const v = xmlAttr(b, 'val');
-                if (v && v !== 'none' && v !== 'nil') hasBorders = true;
-              }
+              if (b && xmlAttr(b, 'val') && xmlAttr(b, 'val') !== 'none' && xmlAttr(b, 'val') !== 'nil') hasBorders = true;
             });
           }
         }
-
-        const tblGrid = xmlFirst(tblEl, 'tblGrid');
-        const gridCols = tblGrid ? xmlChildren(tblGrid, 'gridCol').map(gc => Number(xmlAttr(gc, 'w') || 0)) : [];
-        const totalGridW = gridCols.reduce((a, b) => a + b, 0);
 
         const tableClass = hasBorders ? 'bordered-table' : 'borderless-table';
         const baseCellBorder = hasBorders ? 'border:1px solid #64748b; padding:5px 7px;' : 'border:none; padding:2px 4px;';
         let html = `<table class="${tableClass}" data-no-border="${hasBorders ? '0' : '1'}" style="border-collapse:collapse; width:100%; margin:4px 0;"><tbody>`;
 
-        const rows = xmlChildren(tblEl, 'tr');
-        for (const tr of rows) {
+        for (const tr of xmlChildren(tblEl, 'tr')) {
           html += '<tr>';
-          const cells = xmlChildren(tr, 'tc');
-          let gridIndex = 0;
-
-          for (const tc of cells) {
-            const tcPr = xmlFirst(tc, 'tcPr');
-            let cellStyles = [baseCellBorder, 'vertical-align:top;'];
-            let colspan = 1;
-
-            if (tcPr) {
-              const gridSpan = xmlFirst(tcPr, 'gridSpan');
-              if (gridSpan && xmlAttr(gridSpan, 'val')) colspan = Number(xmlAttr(gridSpan, 'val')) || 1;
-
-              const tcW = xmlFirst(tcPr, 'tcW');
-              if (tcW && xmlAttr(tcW, 'w') && xmlAttr(tcW, 'type') === 'dxa' && totalGridW > 0) {
-                const pct = Math.round((Number(xmlAttr(tcW, 'w')) / totalGridW) * 1000) / 10;
-                if (pct > 0 && pct <= 100) cellStyles.push(`width:${pct}%;`);
-              } else if (totalGridW > 0 && gridCols[gridIndex]) {
-                let spanW = 0;
-                for (let k = 0; k < colspan; k++) spanW += (gridCols[gridIndex + k] || 0);
-                const pct = Math.round((spanW / totalGridW) * 1000) / 10;
-                if (pct > 0 && pct <= 100) cellStyles.push(`width:${pct}%;`);
-              }
-
-              const shd = xmlFirst(tcPr, 'shd');
-              if (shd && xmlAttr(shd, 'fill') && xmlAttr(shd, 'fill') !== 'auto') {
-                cellStyles.push(`background-color:#${xmlAttr(shd, 'fill')};`);
-              }
-
-              const tcBorders = xmlFirst(tcPr, 'tcBorders');
-              if (tcBorders) {
-                ['top', 'bottom', 'left', 'right'].forEach(side => {
-                  const sb = xmlFirst(tcBorders, side);
-                  if (sb) {
-                    const sv = xmlAttr(sb, 'val');
-                    if (sv === 'none' || sv === 'nil') cellStyles.push(`border-${side}:none;`);
-                    else if (sv) cellStyles.push(`border-${side}:1px solid #64748b;`);
-                  }
-                });
-              }
-            }
-
-            gridIndex += colspan;
-
+          for (const tc of xmlChildren(tr, 'tc')) {
             let cellContent = '';
             for (const cNode of Array.from(tc.childNodes)) {
               if (cNode.nodeType !== 1) continue;
               if (cNode.localName === 'p') cellContent += await renderParagraph(cNode, true);
               else if (cNode.localName === 'tbl') cellContent += await renderTable(cNode);
             }
-
-            const spanAttr = colspan > 1 ? ` colspan="${colspan}"` : '';
-            html += `<td${spanAttr} style="${cellStyles.join('')}">${cellContent || '<br>'}</td>`;
+            html += `<td style="${baseCellBorder} vertical-align:top;">${cellContent || '<br>'}</td>`;
           }
           html += '</tr>';
         }
-
         html += '</tbody></table>';
         return html;
       }
 
       const body = xmlFirst(xmlDoc, 'body');
       if (!body) return '';
-
       let finalHtml = '';
       for (const node of Array.from(body.childNodes)) {
         if (node.nodeType !== 1) continue;
@@ -2125,247 +2049,42 @@
 
       for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
         const page = await pdf.getPage(pageNum);
-        const viewport = page.getViewport({ scale: 1.0 });
-        const pageWidth = viewport.width;
         const textContent = await page.getTextContent();
-
-        const hrYPositions = [];
-        try {
-          const ops = await page.getOperatorList();
-          const OPS = pdfjsLib.OPS;
-          for (let i = 0; i < ops.fnArray.length; i++) {
-            if (ops.fnArray[i] === OPS.rectangle) {
-              const [rx, ry, rw, rh] = ops.argsArray[i];
-              if (Math.abs(rw) > pageWidth * 0.45 && Math.abs(rh) > 0 && Math.abs(rh) < 4) {
-                hrYPositions.push(ry);
-              }
-            } else if (ops.fnArray[i] === OPS.constructPath) {
-              const subOps = ops.argsArray[i][0];
-              const coords = ops.argsArray[i][1];
-              if (subOps && coords && coords.length >= 4) {
-                const x1 = coords[0], y1 = coords[1], x2 = coords[2], y2 = coords[3];
-                if (Math.abs(y1 - y2) < 2 && Math.abs(x2 - x1) > pageWidth * 0.45) {
-                  hrYPositions.push(y1);
-                }
-              }
-            }
-          }
-        } catch (e) {}
-
         const rawItems = [];
+
         textContent.items.forEach(item => {
           if (!item.str || !item.str.trim()) return;
-          const x = item.transform[4];
-          const y = item.transform[5];
-          const fontSize = Math.round(Math.abs(item.transform[3] || item.transform[0] || 11));
           const fontName = (item.fontName || '').toLowerCase();
-          const styleInfo = (textContent.styles && textContent.styles[item.fontName]) || {};
-          const family = (styleInfo.fontFamily || '').toLowerCase();
-          const isBold = fontName.includes('bold') || family.includes('bold') || fontName.includes('black');
-          const isItalic = fontName.includes('italic') || fontName.includes('oblique');
-
           rawItems.push({
             str: item.str,
-            x,
-            y,
-            width: item.width || (item.str.length * fontSize * 0.5),
-            fontSize,
-            isBold,
-            isItalic
+            x: item.transform[4],
+            y: item.transform[5],
+            fontSize: Math.round(Math.abs(item.transform[3] || item.transform[0] || 11)),
+            isBold: fontName.includes('bold') || fontName.includes('black'),
+            isItalic: fontName.includes('italic') || fontName.includes('oblique')
           });
         });
-
-        if (!rawItems.length) continue;
-
-        const sortedLefts = rawItems.map(i => i.x).sort((a, b) => a - b);
-        const sortedRights = rawItems.map(i => i.x + i.width).sort((a, b) => a - b);
-        const leftMargin = sortedLefts[Math.floor(sortedLefts.length * 0.1)] || 65;
-        const rightMargin = sortedRights[Math.floor(sortedRights.length * 0.9)] || (pageWidth - 65);
-        const contentCenter = (leftMargin + rightMargin) / 2;
 
         rawItems.sort((a, b) => b.y - a.y || a.x - b.x);
         const rows = [];
         rawItems.forEach(item => {
-          let row = rows.find(r => Math.abs(r.y - item.y) <= Math.max(3.5, item.fontSize * 0.35));
-          if (!row) {
-            row = { y: item.y, items: [] };
-            rows.push(row);
-          }
+          let row = rows.find(r => Math.abs(r.y - item.y) <= 4);
+          if (!row) { row = { y: item.y, items: [] }; rows.push(row); }
           row.items.push(item);
         });
-        rows.sort((a, b) => b.y - a.y);
 
-        const structuredRows = rows.map(row => {
+        rows.forEach(row => {
           row.items.sort((a, b) => a.x - b.x);
-          const cols = [];
-          let curCol = {
-            startX: row.items[0].x,
-            endX: row.items[0].x + row.items[0].width,
-            fontSize: row.items[0].fontSize,
-            html: formatPdfSpan(row.items[0]),
-            plain: row.items[0].str
-          };
-
-          for (let i = 1; i < row.items.length; i++) {
-            const it = row.items[i];
-            const gap = it.x - curCol.endX;
-            if (gap > 22) {
-              cols.push(curCol);
-              curCol = {
-                startX: it.x,
-                endX: it.x + it.width,
-                fontSize: it.fontSize,
-                html: formatPdfSpan(it),
-                plain: it.str
-              };
-            } else {
-              const sep = gap > 1.8 ? ' ' : '';
-              curCol.html += sep + formatPdfSpan(it);
-              curCol.plain += sep + it.str;
-              curCol.endX = Math.max(curCol.endX, it.x + it.width);
-              curCol.fontSize = Math.max(curCol.fontSize, it.fontSize);
-            }
-          }
-          cols.push(curCol);
-
-          return {
-            y: row.y,
-            cols,
-            startX: cols[0].startX,
-            endX: cols[cols.length - 1].endX,
-            fontSize: Math.max(...cols.map(c => c.fontSize)),
-            plainFull: cols.map(c => c.plain.trim()).join(' ')
-          };
+          const lineHtml = row.items.map(it => {
+            let t = escapeHtml(it.str);
+            if (it.isBold) t = `<b>${t}</b>`;
+            if (it.isItalic) t = `<i>${t}</i>`;
+            return t;
+          }).join(' ');
+          htmlFinal += `<p>${lineHtml}</p>`;
         });
-
-        let i = 0;
-        while (i < structuredRows.length) {
-          const row = structuredRows[i];
-
-          const hrAboveIdx = hrYPositions.findIndex(hy => hy >= row.y && (i === 0 || hy < structuredRows[i - 1].y));
-          if (hrAboveIdx !== -1) {
-            htmlFinal += '<hr style="border:none; border-top:1.5px solid #111; margin:8px 0 12px 0;">';
-            hrYPositions.splice(hrAboveIdx, 1);
-          }
-
-          if (row.cols.length >= 2 && row.cols[0].startX <= leftMargin + 25 && row.cols[row.cols.length - 1].startX > leftMargin + 50) {
-            const valueColX = row.cols[row.cols.length - 1].startX;
-            const isHeaderMemo = row.cols.length === 3 && row.cols[1].plain.trim() === ':';
-            const tableRows = [];
-
-            while (i < structuredRows.length) {
-              const cur = structuredRows[i];
-              if (hrYPositions.some(hy => hy >= cur.y && hy < structuredRows[i - 1].y)) break;
-
-              if (cur.cols.length >= 2 && cur.cols[0].startX <= leftMargin + 25 && Math.abs(cur.cols[cur.cols.length - 1].startX - valueColX) < 35) {
-                tableRows.push(cur.cols.map(c => c.html.trim()));
-                i++;
-              } else if (cur.cols.length === 1 && Math.abs(cur.startX - valueColX) < 18 && tableRows.length > 0 && (structuredRows[i - 1].y - cur.y) < 24) {
-                const lastRow = tableRows[tableRows.length - 1];
-                lastRow[lastRow.length - 1] += '<br>' + cur.cols[0].html.trim();
-                i++;
-              } else {
-                break;
-              }
-            }
-
-            if (isHeaderMemo) {
-              htmlFinal += '<table class="borderless-table" data-no-border="1" style="border-collapse:collapse; width:100%; margin:6px 0;"><tbody>';
-              tableRows.forEach(rCols => {
-                htmlFinal += `<tr>
-                  <td style="border:none; padding:2px 4px; width:18%; vertical-align:top;">${rCols[0] || ''}</td>
-                  <td style="border:none; padding:2px 4px; width:4%; vertical-align:top;">${rCols[1] || ''}</td>
-                  <td style="border:none; padding:2px 4px; width:78%; vertical-align:top;">${rCols[2] || ''}</td>
-                </tr>`;
-              });
-              htmlFinal += '</tbody></table>';
-            } else {
-              htmlFinal += '<table class="bordered-table" data-no-border="0" style="border-collapse:collapse; width:100%; margin:8px 0;"><tbody>';
-              tableRows.forEach(rCols => {
-                htmlFinal += '<tr>' + rCols.map(c => `<td style="border:1px solid #64748b; padding:5px 7px; vertical-align:top;">${c}</td>`).join('') + '</tr>';
-              });
-              htmlFinal += '</tbody></table>';
-            }
-            continue;
-          }
-
-          const lineCenter = (row.startX + row.endX) / 2;
-          const isCentered = Math.abs(lineCenter - contentCenter) < 14 &&
-                             row.startX > leftMargin + 25 &&
-                             row.endX < rightMargin - 25;
-
-          if (isCentered) {
-            const fsStyle = row.fontSize <= 10 ? `font-size:${row.fontSize}pt;` : '';
-            htmlFinal += `<p style="text-align:center; ${fsStyle} margin-bottom:3px;">${row.cols.map(c => c.html).join(' ')}</p>`;
-            i++;
-            continue;
-          }
-
-          const trimmedPlain = row.plainFull.trim();
-          const isBulletStart = /^[•▪●\-–]\s+/.test(trimmedPlain);
-          let combinedHtml = isBulletStart
-            ? row.cols.map(c => c.html).join(' ').replace(/^[•▪●\-–]\s+/, '')
-            : row.cols.map(c => c.html).join(' ');
-
-          const baseStartX = row.startX;
-          let fullWidthLines = (row.endX >= rightMargin - 28) ? 1 : 0;
-          let lineCount = 1;
-          i++;
-
-          while (i < structuredRows.length) {
-            const next = structuredRows[i];
-            const prev = structuredRows[i - 1];
-            const yGap = prev.y - next.y;
-
-            if (yGap > prev.fontSize * 1.65) break;
-            if (hrYPositions.some(hy => hy >= next.y && hy < prev.y)) break;
-            if (next.cols.length >= 2 && next.cols[0].startX <= leftMargin + 25) break;
-
-            const nextPlain = next.plainFull.trim();
-            if (/^[•▪●\-–]\s+/.test(nextPlain)) break;
-            if (/^([IVXLC]+\.|[0-9]+\.)\s+[A-ZÁÉÍÓÚÑ]/.test(nextPlain)) break;
-            if (prev.endX < rightMargin - 48) break;
-
-            const validLeft = isBulletStart
-              ? (next.startX >= baseStartX - 4 && next.startX <= baseStartX + 24)
-              : (Math.abs(next.startX - baseStartX) <= 12);
-
-            if (!validLeft) break;
-
-            combinedHtml += ' ' + next.cols.map(c => c.html).join(' ');
-            if (next.endX >= rightMargin - 28) fullWidthLines++;
-            lineCount++;
-            i++;
-          }
-
-          const indentPt = Math.max(0, Math.round((baseStartX - leftMargin) * 0.75));
-          const justifyStyle = (lineCount >= 2 && fullWidthLines >= 1) ? 'text-align:justify;' : '';
-          const marginStyle = (!isBulletStart && indentPt > 8) ? `margin-left:${indentPt}pt;` : '';
-
-          if (isBulletStart) {
-            htmlFinal += `<ul style="margin:2px 0 4px 0;"><li style="${justifyStyle}">${combinedHtml}</li></ul>`;
-          } else {
-            htmlFinal += `<p style="${justifyStyle}${marginStyle}">${combinedHtml}</p>`;
-          }
-        }
-
-        if (hrYPositions.length) {
-          htmlFinal += '<hr style="border:none; border-top:1.5px solid #111; margin:8px 0 12px 0;">';
-        }
-
-        if (pageNum < pdf.numPages) {
-          htmlFinal += '<hr style="border:none; border-top:1px dashed #cbd5e1; margin:16px 0;">';
-        }
       }
-
       return htmlFinal;
-    }
-
-    function formatPdfSpan(item) {
-      let txt = escapeHtml(item.str);
-      if (item.isBold) txt = `<b>${txt}</b>`;
-      if (item.isItalic) txt = `<i>${txt}</i>`;
-      return txt;
     }
 
     function exportarWord() {
@@ -2375,22 +2094,8 @@
         <html xmlns:o='urn:schemas-microsoft-com:office:office'
               xmlns:w='urn:schemas-microsoft-com:office:word'
               xmlns='http://www.w3.org/TR/REC-html40'>
-        <head>
-          <meta charset='utf-8'>
-          <title>${escapeHtml(title)}</title>
-          <style>
-            @page { size: A4; margin: 2.2cm 2.5cm; }
-            body { font-family: Arial, sans-serif; font-size: 11pt; line-height: 1.45; color: #111; }
-            p { margin: 0 0 6pt 0; }
-            ul, ol { margin: 4pt 0 8pt 20pt; }
-            li { margin-bottom: 3pt; }
-            table { border-collapse: collapse; width: 100%; margin: 6pt 0; }
-            table.bordered-table td, table.bordered-table th { border: 1px solid #000; padding: 4pt 6pt; vertical-align: top; }
-            table.borderless-table td, table.borderless-table th { border: none; mso-border-alt: none; padding: 2pt 4pt; vertical-align: top; }
-            img { max-width: 100%; height: auto; }
-          </style>
-        </head>
-        <body>${content}</body>
+        <head><meta charset='utf-8'><title>${escapeHtml(title)}</title></head>
+        <body style="font-family:Arial,sans-serif;font-size:11pt;">${content}</body>
         </html>`;
       const blob = new Blob(['\ufeff', html], { type: 'application/msword' });
       const url = URL.createObjectURL(blob);
@@ -2402,7 +2107,7 @@
     }
 
     /* =========================================================
-       GUARDADO AUTOMÁTICO OFFLINE Y GESTIÓN DE DOCUMENTOS
+       GUARDADO Y DRAWER CON PESTAÑAS (ACTIVOS / ARCHIVADOS / PAPELERA)
        ========================================================= */
     function setSyncStatus(txt, isWarn = false) {
       const el = document.getElementById('syncStatus');
@@ -2415,15 +2120,19 @@
       clearTimeout(autoSaveTimer);
       autoSaveTimer = setTimeout(() => {
         guardarDocumentoOfflineYSheets();
-      }, 1100);
+      }, 1000);
     }
 
     async function guardarDocumentoOfflineYSheets() {
       clearTimeout(autoSaveTimer);
+      const all = await dbGetAll();
+      const existing = all.find(d => d.id === currentDocId);
+
       const doc = {
         id: currentDocId,
         titulo: document.getElementById('docTitle').value.trim() || 'Documento sin título',
         contenido: document.getElementById('editor').innerHTML,
+        estado: existing ? (existing.estado || 'active') : 'active',
         updatedAt: new Date().toISOString(),
         palabras: actualizarEstadisticas(),
         syncStatus: 'pending'
@@ -2452,63 +2161,67 @@
       setSyncStatus('Nuevo');
     }
 
+    function abrirDrawerTab(tab) {
+      currentDrawerTab = tab;
+      document.getElementById('docsDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+      cambiarTabDrawer(tab);
+      sincronizarConSheets(false);
+    }
+
+    function cambiarTabDrawer(tab) {
+      currentDrawerTab = tab;
+      document.getElementById('tabActive').classList.toggle('active', tab === 'active');
+      document.getElementById('tabArchived').classList.toggle('active', tab === 'archived');
+      document.getElementById('tabTrash').classList.toggle('active', tab === 'trash');
+      renderizarListaDocs();
+    }
+
     function renderizarListaDocs() {
       const listEl = document.getElementById('docsList');
-      if (!docsCache.length) {
-        listEl.innerHTML = '<p style="color:#666;font-size:13px;">Aún no hay documentos guardados.</p>';
+      const filtered = docsCache.filter(d => (d.estado || 'active') === currentDrawerTab);
+
+      if (!filtered.length) {
+        const emptyMsgs = {
+          active: 'No hay documentos activos.',
+          archived: 'No hay documentos archivados.',
+          trash: 'La papelera está vacía.'
+        };
+        listEl.innerHTML = `<p style="color:#666;font-size:13px;text-align:center;margin-top:20px;">${emptyMsgs[currentDrawerTab]}</p>`;
         return;
       }
-      listEl.innerHTML = docsCache.map(d => `
-        <div class="doc-item ${d.id === currentDocId ? 'active' : ''}" onclick="abrirDocumento('${d.id}')">
-          <div style="overflow:hidden;">
-            <div class="doc-item-title">${escapeHtml(d.titulo)}</div>
-            <div class="doc-item-meta">${d.palabras || 0} palabras · ${formatearFecha(d.updatedAt)} ${d.syncStatus === 'pending' ? '· ⏳ Pendiente' : ''}</div>
-          </div>
-          <div class="del-actions" id="del-box-${d.id}" data-id="${d.id}" onclick="event.stopPropagation();">
-            <button class="btn-del-doc" onclick="pedirConfirmacionBorrar(event, '${d.id}')" title="Eliminar">🗑️</button>
-          </div>
-        </div>
-      `).join('');
-    }
 
-    function pedirConfirmacionBorrar(event, id) {
-      event.stopPropagation();
-      document.querySelectorAll('.del-actions').forEach(box => {
-        const otherId = box.dataset.id;
-        if (otherId) {
-          box.innerHTML = `<button class="btn-del-doc" onclick="pedirConfirmacionBorrar(event, '${otherId}')" title="Eliminar">🗑️</button>`;
+      listEl.innerHTML = filtered.map(d => {
+        let actionsHtml = '';
+        if (currentDrawerTab === 'active') {
+          actionsHtml = `
+            <button class="btn-mini-icon" onclick="confirmarAccionCursor(event, 'archive', '${d.id}')" title="Archivar">📦</button>
+            <button class="btn-mini-icon del" onclick="confirmarAccionCursor(event, 'trash', '${d.id}')" title="Mover a papelera">🗑️</button>
+          `;
+        } else if (currentDrawerTab === 'archived') {
+          actionsHtml = `
+            <button class="btn-mini-icon" onclick="confirmarAccionCursor(event, 'restore', '${d.id}')" title="Restaurar a activos">↩️</button>
+            <button class="btn-mini-icon del" onclick="confirmarAccionCursor(event, 'delete_forever', '${d.id}')" title="Eliminar definitivamente">🗑️</button>
+          `;
+        } else {
+          actionsHtml = `
+            <button class="btn-mini-icon" onclick="confirmarAccionCursor(event, 'restore', '${d.id}')" title="Restaurar">↩️</button>
+            <button class="btn-mini-icon del" onclick="confirmarAccionCursor(event, 'delete_forever', '${d.id}')" title="Eliminar definitivamente">❌</button>
+          `;
         }
-      });
 
-      const box = document.getElementById('del-box-' + id);
-      if (!box) return;
-      box.innerHTML = `
-        <button class="btn-confirm-yes" onclick="confirmarBorrarDoc(event, '${id}')" title="Confirmar">✓</button>
-        <button class="btn-confirm-no" onclick="cancelarBorrarDoc(event, '${id}')" title="Cancelar">✕</button>
-      `;
-    }
-
-    function cancelarBorrarDoc(event, id) {
-      event.stopPropagation();
-      const box = document.getElementById('del-box-' + id);
-      if (!box) return;
-      box.innerHTML = `<button class="btn-del-doc" onclick="pedirConfirmacionBorrar(event, '${id}')" title="Eliminar">🗑️</button>`;
-    }
-
-    async function confirmarBorrarDoc(event, id) {
-      event.stopPropagation();
-      const all = await dbGetAll();
-      const target = all.find(d => d.id === id);
-      if (target) {
-        target.syncStatus = 'deleted';
-        await dbPut(target);
-      }
-      await cargarDocumentosLocales();
-      showToast('Documento eliminado', 1600);
-
-      if (navigator.onLine && getSheetsConfig().url) {
-        sincronizarConSheets(false);
-      }
+        return `
+          <div class="doc-item ${d.id === currentDocId ? 'active' : ''}" onclick="abrirDocumento('${d.id}')">
+            <div style="overflow:hidden;">
+              <div class="doc-item-title">${escapeHtml(d.titulo)}</div>
+              <div class="doc-item-meta">${d.palabras || 0} palabras · ${formatearFecha(d.updatedAt)}</div>
+            </div>
+            <div class="item-actions" onclick="event.stopPropagation();">
+              ${actionsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function abrirDocumento(id) {
@@ -2524,18 +2237,6 @@
       setSyncStatus('✓ Cargado');
       cerrarDrawer();
       renderizarListaDocs();
-    }
-
-    function toggleDrawer() {
-      const drawer = document.getElementById('docsDrawer');
-      if (drawer.classList.contains('open')) {
-        cerrarDrawer();
-      } else {
-        drawer.classList.add('open');
-        document.getElementById('drawerBackdrop').classList.add('open');
-        history.pushState({ modal: 'drawer' }, '', window.location.href);
-        sincronizarConSheets(false);
-      }
     }
 
     function cerrarDrawer() {
@@ -2554,7 +2255,7 @@
     }
 
     /* =========================================================
-       MODAL ATRIL / TELEPROMPTER (ESCALA REAL Y REFLOW EN PANTALLA)
+       MODO ATRIL
        ========================================================= */
     let atrilFontSize = window.innerWidth <= 640 ? 16 : 18;
     let isLocked = false;
@@ -2565,52 +2266,22 @@
     async function abrirAtril() {
       ocultarBarrasContextuales();
       const modal = document.getElementById('atrilModal');
-      const content = document.getElementById('atrilContent');
-      content.innerHTML = document.getElementById('editor').innerHTML;
+      document.getElementById('atrilContent').innerHTML = document.getElementById('editor').innerHTML;
       setAtrilFontSize(window.innerWidth <= 640 ? 16 : 18);
       modal.classList.add('open');
       document.getElementById('atrilScrollArea').scrollTop = 0;
-
-      history.pushState({ modal: 'atril' }, '', window.location.href);
-
-      try {
-        if (document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-      } catch (e) {}
-
-      solicitarWakeLock();
+      try { if (document.documentElement.requestFullscreen) await document.documentElement.requestFullscreen(); } catch (e) {}
+      try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
     }
 
     function cerrarAtril() {
       if (isLocked) return;
-      liberarWakeLock();
+      if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
       document.getElementById('atrilModal').classList.remove('open');
-      try {
-        if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
-        if (document.fullscreenElement) document.exitFullscreen();
-      } catch (e) {}
+      try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
     }
 
-    async function solicitarWakeLock() {
-      try {
-        if ('wakeLock' in navigator) {
-          wakeLock = await navigator.wakeLock.request('screen');
-        }
-      } catch (e) {}
-    }
-
-    function liberarWakeLock() {
-      if (wakeLock) {
-        wakeLock.release().catch(() => {});
-        wakeLock = null;
-      }
-    }
-
-    function ajustarFuenteAtril(delta) {
-      setAtrilFontSize(atrilFontSize + delta);
-    }
-
+    function ajustarFuenteAtril(delta) { setAtrilFontSize(atrilFontSize + delta); }
     function setAtrilFontSize(px) {
       atrilFontSize = Math.min(64, Math.max(13, px));
       const content = document.getElementById('atrilContent');
@@ -2620,15 +2291,13 @@
 
     function toggleCrono() {
       const btn = document.getElementById('btnCronoToggle');
-      if (cronoTimer) {
-        clearInterval(cronoTimer);
-        cronoTimer = null;
-        btn.textContent = '▶';
-      } else {
+      if (cronoTimer) { clearInterval(cronoTimer); cronoTimer = null; btn.textContent = '▶'; }
+      else {
         btn.textContent = '⏸';
         cronoTimer = setInterval(() => {
           cronoSeconds++;
-          actualizarDisplayCrono();
+          document.getElementById('cronoDisplay').textContent =
+            `${String(Math.floor(cronoSeconds / 60)).padStart(2, '0')}:${String(cronoSeconds % 60).padStart(2, '0')}`;
         }, 1000);
       }
     }
@@ -2638,125 +2307,49 @@
       cronoTimer = null;
       cronoSeconds = 0;
       document.getElementById('btnCronoToggle').textContent = '▶';
-      actualizarDisplayCrono();
-    }
-
-    function actualizarDisplayCrono() {
-      const mins = String(Math.floor(cronoSeconds / 60)).padStart(2, '0');
-      const secs = String(cronoSeconds % 60).padStart(2, '0');
-      document.getElementById('cronoDisplay').textContent = `${mins}:${secs}`;
+      document.getElementById('cronoDisplay').textContent = '00:00';
     }
 
     function toggleCandado() {
-      if (isLocked) desactivarCandado();
-      else activarCandado();
-    }
-
-    async function activarCandado() {
-      isLocked = true;
+      isLocked = !isLocked;
       const modal = document.getElementById('atrilModal');
       const btn = document.getElementById('btnCandado');
       const svg = document.getElementById('lockSvg');
-
-      modal.classList.add('is-locked');
-      btn.classList.add('locked');
-      svg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>';
-
-      history.pushState({ atrilLock: true }, '', window.location.href);
-
-      try {
-        if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-          await document.documentElement.requestFullscreen();
-        }
-        if (navigator.keyboard && navigator.keyboard.lock) {
-          await navigator.keyboard.lock(['Escape']);
-        }
-      } catch (e) {}
-    }
-
-    function desactivarCandado() {
-      isLocked = false;
-      const modal = document.getElementById('atrilModal');
-      const btn = document.getElementById('btnCandado');
-      const svg = document.getElementById('lockSvg');
-
-      modal.classList.remove('is-locked');
-      btn.classList.remove('locked');
-      svg.innerHTML = '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
-
-      try {
-        if (navigator.keyboard && navigator.keyboard.unlock) navigator.keyboard.unlock();
-      } catch (e) {}
+      modal.classList.toggle('is-locked', isLocked);
+      btn.classList.toggle('locked', isLocked);
+      svg.innerHTML = isLocked
+        ? '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>'
+        : '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 9.9-1"/>';
     }
 
     function configurarEventosAtril() {
       const scrollArea = document.getElementById('atrilScrollArea');
-      let initialDist = null;
-      let initialFont = atrilFontSize;
-
+      let initialDist = null, initialFont = atrilFontSize;
       scrollArea.addEventListener('touchstart', (e) => {
         if (e.touches.length === 2) {
-          initialDist = Math.hypot(
-            e.touches[0].pageX - e.touches[1].pageX,
-            e.touches[0].pageY - e.touches[1].pageY
-          );
+          initialDist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
           initialFont = atrilFontSize;
         }
       }, { passive: true });
-
       scrollArea.addEventListener('touchmove', (e) => {
         if (e.touches.length === 2 && initialDist) {
           e.preventDefault();
-          const dist = Math.hypot(
-            e.touches[0].pageX - e.touches[1].pageX,
-            e.touches[0].pageY - e.touches[1].pageY
-          );
-          const scale = dist / initialDist;
-          setAtrilFontSize(Math.round(initialFont * scale));
+          const dist = Math.hypot(e.touches[0].pageX - e.touches[1].pageX, e.touches[0].pageY - e.touches[1].pageY);
+          setAtrilFontSize(Math.round(initialFont * (dist / initialDist)));
         }
       }, { passive: false });
-
       scrollArea.addEventListener('touchend', () => { initialDist = null; });
-
-      document.getElementById('atrilModal').addEventListener('click', () => {
-        if (isLocked && !document.fullscreenElement && document.documentElement.requestFullscreen) {
-          document.documentElement.requestFullscreen().catch(() => {});
-        }
-      });
     }
 
     function configurarNavegacionGlobal() {
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
-          const atrilOpen = document.getElementById('atrilModal').classList.contains('open');
-          const drawerOpen = document.getElementById('docsDrawer').classList.contains('open');
-          const syncOpen = document.getElementById('syncModal').classList.contains('open');
-
-          if (syncOpen) {
-            e.preventDefault();
-            cerrarModalSync();
-          } else if (atrilOpen) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (!isLocked) cerrarAtril();
-          } else if (drawerOpen) {
-            e.preventDefault();
-            cerrarDrawer();
-          }
+          if (document.getElementById('cursorConfirmPopover').classList.contains('open')) cerrarConfirmCursor();
+          else if (document.getElementById('syncModal').classList.contains('open')) cerrarModalSync();
+          else if (document.getElementById('atrilModal').classList.contains('open') && !isLocked) cerrarAtril();
+          else if (document.getElementById('docsDrawer').classList.contains('open')) cerrarDrawer();
         }
       }, true);
-
-      window.addEventListener('popstate', () => {
-        const atrilOpen = document.getElementById('atrilModal').classList.contains('open');
-        const drawerOpen = document.getElementById('docsDrawer').classList.contains('open');
-
-        if (atrilOpen) {
-          if (isLocked) history.pushState({ atrilLock: true }, '', window.location.href);
-          else cerrarAtril();
-        } else if (drawerOpen) {
-          cerrarDrawer();
-        }
-      });
     }
   </script>
 </body>
