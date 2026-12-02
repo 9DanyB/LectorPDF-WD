@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, interactive-widget=resizes-content">
   <meta name="theme-color" content="#0f294a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -25,19 +25,29 @@
     }
 
     * { box-sizing: border-box; }
-    body {
+
+    html, body {
       margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
       font-family: 'Segoe UI', Roboto, Arial, sans-serif;
       background: var(--bg-desk);
       color: var(--text-main);
       display: flex;
       flex-direction: column;
       height: 100dvh;
-      overflow: hidden;
+      max-height: 100dvh;
     }
 
-    /* CINTA PRINCIPAL SUPERIOR */
+    /* CINTA PRINCIPAL SUPERIOR FIJA */
     .top-header {
+      position: sticky;
+      top: 0;
       background: var(--word-navy);
       color: #fff;
       padding: 7px 12px;
@@ -46,7 +56,7 @@
       justify-content: space-between;
       gap: 8px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.18);
-      z-index: 20;
+      z-index: 40;
       flex-shrink: 0;
     }
 
@@ -134,28 +144,29 @@
     .icon-atril { color: #ffd43b; }
     .icon-atril:hover { background: rgba(255, 212, 59, 0.22); }
 
-    /* CINTA DE EDICIÓN */
+    /* CINTA DE EDICIÓN FIJA */
     .ribbon {
+      position: sticky;
+      top: 0;
       background: var(--ribbon-light-blue);
       border-bottom: 1px solid var(--ribbon-border);
-      padding: 6px 10px;
+      padding: 5px 8px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 3px;
       overflow-x: auto;
       white-space: nowrap;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: thin;
       flex-shrink: 0;
-      position: relative;
-      z-index: 15;
+      z-index: 35;
     }
 
     .ribbon-sep {
       width: 1px;
-      height: 22px;
+      height: 20px;
       background: #93c5fd;
-      margin: 0 4px;
+      margin: 0 3px;
       flex-shrink: 0;
     }
 
@@ -163,15 +174,15 @@
       background: transparent;
       border: 1px solid transparent;
       border-radius: 5px;
-      padding: 4px 7px;
+      padding: 4px 6px;
       cursor: pointer;
       color: #1e3a5f;
       font-size: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 32px;
-      height: 32px;
+      min-width: 30px;
+      height: 30px;
       flex-shrink: 0;
     }
     .tool-btn:hover { background: #bfdbfe; border-color: #93c5fd; }
@@ -181,20 +192,30 @@
       color: #fff;
     }
     .tool-btn svg {
-      width: 17px; height: 17px;
+      width: 16px; height: 16px;
       stroke: currentColor; fill: none;
       stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
     }
 
     .tool-select {
-      height: 32px;
+      height: 30px;
       border: 1px solid #93c5fd;
       border-radius: 5px;
       background: #fff;
-      font-size: 13px;
-      padding: 0 6px;
+      font-size: 12.5px;
+      padding: 0 4px;
       color: #0f294a;
       flex-shrink: 0;
+    }
+
+    /* Selectores compactos para que quepan más iconos en pantalla */
+    .font-select {
+      max-width: 96px;
+      text-overflow: ellipsis;
+    }
+    .size-select {
+      width: 44px;
+      padding: 0 2px;
     }
 
     /* POPOVERS Y MINI CONFIRMACIÓN JUNTO AL CURSOR */
@@ -328,15 +349,17 @@
     }
     .ctx-btn:hover { background: rgba(255,255,255,0.28); }
 
-    /* HOJA DE DOCUMENTO */
+    /* HOJA DE DOCUMENTO CON SCROLL INDEPENDIENTE */
     .workspace {
-      flex: 1;
+      flex: 1 1 auto;
+      min-height: 0;
       overflow-y: auto;
       overflow-x: hidden;
-      padding: 20px 14px 64px 14px;
+      padding: 16px 12px 72px 12px;
       display: flex;
       justify-content: center;
       align-items: flex-start;
+      -webkit-overflow-scrolling: touch;
     }
 
     .page-sheet {
@@ -408,23 +431,30 @@
     }
 
     @media (max-width: 640px) {
-      .top-header { flex-wrap: wrap; padding: 7px 10px 5px 10px; gap: 6px; }
+      .top-header { flex-wrap: wrap; padding: 6px 8px 4px 8px; gap: 4px; }
       .doc-title-wrap { width: 100%; order: 1; }
-      #docTitle { max-width: none; font-size: 14px; }
+      #docTitle { max-width: none; font-size: 13.5px; padding: 4px 7px; }
       .header-icons {
         width: 100%;
         order: 2;
         justify-content: space-between;
         border-top: 1px solid rgba(255,255,255,0.14);
-        padding-top: 4px;
+        padding-top: 3px;
       }
-      .icon-action { flex: 1; height: 34px; }
-      .workspace { padding: 8px 6px 56px 6px; }
+      .icon-action { flex: 1; height: 32px; }
+      .ribbon { padding: 4px 6px; gap: 2px; }
+      .tool-btn { min-width: 28px; height: 28px; padding: 3px 4px; }
+      .tool-select { height: 28px; font-size: 11.5px; }
+      .font-select { max-width: 72px; }
+      .size-select { width: 40px; }
+      .ribbon-sep { margin: 0 2px; height: 18px; }
+      .workspace { padding: 8px 6px 64px 6px; }
       .page-sheet {
-        padding: 16px 14px 48px 14px;
-        min-height: calc(100dvh - 165px);
+        padding: 14px 12px 48px 12px;
+        min-height: 100%;
         font-size: 14px;
       }
+      .status-bar { padding: 3px 10px; font-size: 10.5px; }
     }
 
     /* BARRA INFERIOR */
@@ -441,7 +471,7 @@
       flex-shrink: 0;
     }
 
-    /* PANEL LATERAL DE DOCUMENTOS, ARCHIVADOS Y PAPELERA */
+    /* PANEL LATERAL DE DOCUMENTOS / ARCHIVADOS / PAPELERA */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -724,7 +754,7 @@
     </div>
   </header>
 
-  <!-- CINTA DE EDICIÓN (SIN EL RECUADRO INNECESARIO DE "NORMAL") -->
+  <!-- CINTA DE EDICIÓN COMPACTA -->
   <div class="ribbon">
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('undo')" title="Deshacer">
       <svg viewBox="0 0 24 24"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
@@ -732,21 +762,21 @@
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('redo')" title="Rehacer">
       <svg viewBox="0 0 24 24"><polyline points="15 14 20 9 15 4"/><path d="M4 20v-7a4 4 0 0 1 4-4h12"/></svg>
     </button>
-    <button class="tool-btn" id="btnFormatPainter" onmousedown="event.preventDefault(); activarCopiarFormato()" title="Copiar formato (selecciona texto con formato y presiona aquí)">
+    <button class="tool-btn" id="btnFormatPainter" onmousedown="event.preventDefault(); activarCopiarFormato()" title="Copiar formato">
       <svg viewBox="0 0 24 24"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/><path d="M14.5 17.5 4.5 15"/></svg>
     </button>
 
     <div class="ribbon-sep"></div>
 
-    <select class="tool-select" onchange="execCmd('fontName', this.value)" title="Fuente">
+    <select class="tool-select font-select" onchange="execCmd('fontName', this.value)" title="Tipo de letra">
       <option value="Arial">Arial</option>
       <option value="Calibri">Calibri</option>
       <option value="Georgia">Georgia</option>
-      <option value="Times New Roman">Times New Roman</option>
-      <option value="Courier New">Courier New</option>
+      <option value="Times New Roman">Times</option>
+      <option value="Courier New">Courier</option>
     </select>
 
-    <select class="tool-select" onchange="cambiarTamanoEditor(this.value)" title="Tamaño">
+    <select class="tool-select size-select" onchange="cambiarTamanoEditor(this.value)" title="Tamaño">
       <option value="14px">11</option>
       <option value="15px" selected>12</option>
       <option value="19px">14</option>
@@ -762,7 +792,7 @@
     <button class="tool-btn" onmousedown="event.preventDefault(); execCmd('underline')" title="Subrayado"><u>S</u></button>
 
     <button class="tool-btn" id="btnCaseMenu" onmousedown="event.preventDefault(); toggleRibbonPopover('casePopover', this)" title="Mayúsculas y minúsculas">
-      <span style="font-weight:700; font-size:13px;">Aa</span>
+      <span style="font-weight:700; font-size:12.5px;">Aa</span>
     </button>
 
     <button class="tool-btn" id="btnTextColor" onmousedown="event.preventDefault(); toggleRibbonPopover('textColorPopover', this)" title="Color de texto">
@@ -877,7 +907,7 @@
   </div>
 
   <!-- HOJA DE DOCUMENTO -->
-  <main class="workspace">
+  <main class="workspace" id="workspaceArea">
     <div id="editor" class="page-sheet" contenteditable="true" oninput="onEditorInput()">
       <p><br></p>
     </div>
@@ -957,8 +987,8 @@
 
   <script>
     // PEGA AQUÍ TU URL DE APPS SCRIPT (/exec) PARA SINCRONIZAR TODOS TUS DISPOSITIVOS AUTOMÁTICAMENTE:
-    const DEFAULT_SHEETS_URL = '';
-    const DEFAULT_SECRET_KEY = 'DocAtril2026';
+    const DEFAULT_SHEETS_URL = 'https://script.google.com/macros/s/AKfycbx-ynnDk0xIOjihJWl4hheJH9C_GqRyI1I0PEkShdHiRGbA_nZKHacyjdHlxk_eelolnw/exec';
+    const DEFAULT_SECRET_KEY = '123456';
 
     if (window.pdfjsLib) {
       pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
@@ -979,6 +1009,20 @@
     let copiedFormat = null;
     let activeTableCell = null;
     let activeImageEl = null;
+
+    /* =========================================================
+       AJUSTE DINÁMICO DE VIEWPORT PARA TECLADO VIRTUAL EN CELULAR
+       ========================================================= */
+    function ajustarAlturaTecladoMovil() {
+      if (window.visualViewport) {
+        document.body.style.height = window.visualViewport.height + 'px';
+        window.scrollTo(0, 0);
+      }
+    }
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', ajustarAlturaTecladoMovil);
+      window.visualViewport.addEventListener('scroll', () => window.scrollTo(0, 0));
+    }
 
     /* =========================================================
        INDEXEDDB + SINCRONIZACIÓN REAL CON GOOGLE SHEETS
@@ -1103,9 +1147,6 @@
         // 1. Subir cambios locales pendientes o borrados definitivos
         for (const item of localAll) {
           if (item.syncStatus === 'pending') {
-            if ((item.contenido || '').length > 48000) {
-              showToast('Aviso: el documento es muy pesado para una celda de Sheets; reduce el tamaño de imágenes.', 3500);
-            }
             const res = await fetch(cfg.url, {
               method: 'POST',
               redirect: 'follow',
@@ -1172,7 +1213,6 @@
             }
           }
 
-          // Eliminar localmente los que fueron borrados desde otro dispositivo
           for (const lDoc of updatedLocal) {
             if (lDoc.syncStatus === 'synced' && !remoteIds.has(lDoc.id)) {
               await dbDelete(lDoc.id);
@@ -1185,7 +1225,6 @@
 
         await cargarDocumentosLocales();
 
-        // Si el documento actual está vacío y existen documentos sincronizados en Sheets, abrir el más reciente
         const editorEmpty = document.getElementById('editor').innerText.trim() === '';
         const activos = docsCache.filter(d => (d.estado || 'active') === 'active');
         if (editorEmpty && activos.length > 0 && !docsCache.some(d => d.id === currentDocId)) {
@@ -1207,6 +1246,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', async () => {
+      ajustarAlturaTecladoMovil();
       actualizarEstadisticas();
       await cargarDocumentosLocales();
 
@@ -1283,6 +1323,12 @@
           <button class="pop-btn-yes ok" onclick="cambiarEstadoDoc('${docId}', 'archived')">✓</button>
           <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
         `;
+      } else if (tipo === 'trash') {
+        html = `
+          <span>¿Mover a papelera?</span>
+          <button class="pop-btn-yes" onclick="cambiarEstadoDoc('${docId}', 'trash')">✓</button>
+          <button class="pop-btn-no" onclick="cerrarConfirmCursor()">✕</button>
+        `;
       } else if (tipo === 'restore') {
         html = `
           <span>¿Restaurar?</span>
@@ -1313,12 +1359,8 @@
     }
 
     document.addEventListener('mousedown', (e) => {
-      if (!e.target.closest('#cursorConfirmPopover')) {
-        cerrarConfirmCursor();
-      }
-      if (!e.target.closest('.ribbon-popover') && !e.target.closest('.tool-btn')) {
-        cerrarPopoversRibbon();
-      }
+      if (!e.target.closest('#cursorConfirmPopover')) cerrarConfirmCursor();
+      if (!e.target.closest('.ribbon-popover') && !e.target.closest('.tool-btn')) cerrarPopoversRibbon();
     });
 
     function ejecutarVaciarHoja() {
@@ -1386,9 +1428,7 @@
         target.syncStatus = 'deleted';
         await dbPut(target);
       }
-      if (id === currentDocId) {
-        vaciarHojaSinCrearNuevo();
-      }
+      if (id === currentDocId) vaciarHojaSinCrearNuevo();
       await cargarDocumentosLocales();
       showToast('Eliminado definitivamente de la app y Sheets', 2000);
 
@@ -1662,7 +1702,7 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxW = 540;
+          const maxW = 520;
           let w = img.width;
           let h = img.height;
           if (w > maxW) {
@@ -1674,7 +1714,7 @@
           canvas.height = h;
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, 0, 0, w, h);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.68);
+          const dataUrl = canvas.toDataURL('image/jpeg', 0.65);
           document.getElementById('editor').focus();
           document.execCommand('insertHTML', false, `<img src="${dataUrl}" style="width:100%; max-width:${w}px;">`);
           programarAutoguardado();
@@ -1709,7 +1749,6 @@
     function configurarEventosEditor() {
       const editor = document.getElementById('editor');
 
-      // Evita que al presionar Enter se dupliquen bordes inferiores en párrafos nuevos
       editor.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
           setTimeout(() => {
@@ -1841,7 +1880,7 @@
           currentDocId = 'doc_' + Date.now();
           document.getElementById('docTitle').value = baseName;
           document.getElementById('editor').innerHTML = htmlGenerado || '<p>(Documento vacío)</p>';
-          document.querySelector('.workspace').scrollTop = 0;
+          document.getElementById('workspaceArea').scrollTop = 0;
           actualizarEstadisticas();
           await guardarDocumentoOfflineYSheets();
         } else if (ext === 'pdf') {
@@ -1851,7 +1890,7 @@
           currentDocId = 'doc_' + Date.now();
           document.getElementById('docTitle').value = baseName;
           document.getElementById('editor').innerHTML = htmlGenerado || '<p>(PDF sin texto)</p>';
-          document.querySelector('.workspace').scrollTop = 0;
+          document.getElementById('workspaceArea').scrollTop = 0;
           actualizarEstadisticas();
           await guardarDocumentoOfflineYSheets();
         }
@@ -1906,9 +1945,25 @@
         const b64 = await imgFile.async('base64');
         const ext = path.split('.').pop().toLowerCase();
         const mime = ext === 'png' ? 'image/png' : (ext === 'gif' ? 'image/gif' : 'image/jpeg');
-        const url = `data:${mime};base64,${b64}`;
-        imageCache[rId] = url;
-        return url;
+        const rawUrl = `data:${mime};base64,${b64}`;
+
+        const compressedUrl = await new Promise((resolve) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxW = 520;
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', 0.65));
+          };
+          img.onerror = () => resolve(rawUrl);
+          img.src = rawUrl;
+        });
+
+        imageCache[rId] = compressedUrl;
+        return compressedUrl;
       }
 
       async function renderRun(rEl) {
@@ -1994,7 +2049,6 @@
 
         const prefix = isBullet ? '• ' : '';
         const styleAttr = pStyles.length ? ` style="${pStyles.join('')}"` : '';
-        // NO agregamos border-bottom al <p> para que al dar Enter jamás se clonen líneas negras
         return `<p${styleAttr}>${prefix}${innerHtml}</p>`;
       }
 
@@ -2231,7 +2285,7 @@
       localStorage.setItem('docatril_active_id', currentDocId);
       document.getElementById('docTitle').value = doc.titulo;
       document.getElementById('editor').innerHTML = doc.contenido;
-      document.querySelector('.workspace').scrollTop = 0;
+      document.getElementById('workspaceArea').scrollTop = 0;
       ocultarBarrasContextuales();
       actualizarEstadisticas();
       setSyncStatus('✓ Cargado');
